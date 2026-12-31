@@ -22,6 +22,7 @@
       --tg-accent-text: #111317;
       --tg-border: rgba(255, 255, 255, 0.09);
       --tg-border-strong: rgba(255, 255, 255, 0.17);
+      --tg-danger: #e06c75;
       --radius-lg: 16px;
       --radius-md: 12px;
       --font-display: 'Cormorant Garamond', Georgia, serif;
@@ -40,6 +41,8 @@
       overflow-x: hidden;
       transition: background-color 180ms ease, color 180ms ease;
     }
+
+    [hidden] { display: none !important; }
 
     .topbar {
       position: sticky;
@@ -74,7 +77,7 @@
     .topbar-nav {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
 
     .nav-btn {
@@ -92,13 +95,8 @@
       transition: color 150ms ease, border-color 150ms ease;
     }
 
-    .nav-btn:hover, .nav-btn[aria-pressed="true"] {
-      color: var(--tg-text);
-    }
-
-    .nav-btn[aria-pressed="true"] {
-      border-bottom-color: var(--tg-accent);
-    }
+    .nav-btn:hover, .nav-btn[aria-pressed="true"] { color: var(--tg-text); }
+    .nav-btn[aria-pressed="true"] { border-bottom-color: var(--tg-accent); }
 
     .container {
       max-width: 1240px;
@@ -150,10 +148,7 @@
       white-space: nowrap;
     }
 
-    .stats-row strong {
-      color: var(--tg-text);
-      font-weight: 600;
-    }
+    .stats-row strong { color: var(--tg-text); font-weight: 600; }
 
     .controls-bar {
       display: grid;
@@ -175,7 +170,7 @@
       align-items: center;
     }
 
-    .search-input, .filter-select {
+    .search-input, .filter-select, .field-input {
       width: 100%;
       min-height: 44px;
       background-color: var(--tg-secondary-bg);
@@ -189,10 +184,7 @@
       transition: border-color 150ms ease;
     }
 
-    .search-input {
-      padding-left: 38px;
-    }
-
+    .search-input { padding-left: 38px; }
     .search-icon {
       position: absolute;
       left: 12px;
@@ -201,7 +193,7 @@
       display: flex;
     }
 
-    .search-input:focus, .filter-select:focus {
+    .search-input:focus, .filter-select:focus, .field-input:focus {
       border-color: var(--tg-accent);
     }
 
@@ -230,11 +222,7 @@
       transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     }
 
-    .tab-btn:hover {
-      color: var(--tg-text);
-      border-color: var(--tg-border-strong);
-    }
-
+    .tab-btn:hover { color: var(--tg-text); border-color: var(--tg-border-strong); }
     .tab-btn.active {
       background-color: var(--tg-accent);
       color: var(--tg-accent-text);
@@ -269,13 +257,8 @@
       gap: 16px;
     }
 
-    @media (min-width: 640px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (min-width: 1024px) {
-      .grid { grid-template-columns: repeat(3, 1fr); }
-    }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 
     .card {
       background-color: var(--tg-surface);
@@ -287,10 +270,7 @@
       transition: border-color 160ms ease, transform 160ms ease;
     }
 
-    .card:hover {
-      border-color: var(--tg-border-strong);
-      transform: translateY(-2px);
-    }
+    .card:hover { border-color: var(--tg-border-strong); transform: translateY(-2px); }
 
     .cover {
       position: relative;
@@ -309,23 +289,15 @@
     .cover-burgundy { background: radial-gradient(circle at 75% 20%, #442029 0%, #151216 68%); }
     .cover-olive { background: radial-gradient(circle at 80% 25%, #27342b 0%, #131615 68%); }
 
-    .cover-top {
+    .cover-top, .cover-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: var(--font-mono);
       font-size: 0.75rem;
       color: rgba(243, 241, 237, 0.78);
     }
 
-    .cover-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      font-size: 0.75rem;
-      color: rgba(243, 241, 237, 0.72);
-    }
-
+    .cover-top { font-family: var(--font-mono); }
     .cover-duration {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
@@ -345,9 +317,9 @@
       font-size: 0.78rem;
       color: var(--tg-hint);
       display: flex;
-      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -359,17 +331,24 @@
       color: var(--tg-text);
     }
 
+    .card-summary-wrap { flex: 1; }
     .card-summary {
       font-size: 0.84rem;
       line-height: 1.55;
       color: var(--tg-hint);
-      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .card-tags {
       font-size: 0.75rem;
       color: var(--tg-hint);
       font-family: var(--font-mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .card-actions {
@@ -380,13 +359,9 @@
       border-top: 1px solid var(--tg-border);
     }
 
-    .jump-btn {
-      flex: 1;
+    .jump-btn, .secondary-btn, .danger-btn {
       min-height: 44px;
-      border: none;
       border-radius: 10px;
-      background-color: var(--tg-accent);
-      color: var(--tg-accent-text);
       font-family: var(--font-sans);
       font-size: 0.84rem;
       font-weight: 600;
@@ -399,7 +374,26 @@
       transition: opacity 150ms ease, transform 150ms ease;
     }
 
-    .jump-btn:active { transform: scale(0.98); }
+    .jump-btn {
+      flex: 1;
+      border: none;
+      background-color: var(--tg-accent);
+      color: var(--tg-accent-text);
+    }
+
+    .secondary-btn {
+      border: 1px solid var(--tg-border-strong);
+      background-color: var(--tg-secondary-bg);
+      color: var(--tg-text);
+    }
+
+    .danger-btn {
+      border: 1px solid color-mix(in srgb, var(--tg-danger) 45%, transparent);
+      background-color: transparent;
+      color: var(--tg-danger);
+    }
+
+    .jump-btn:active, .secondary-btn:active { transform: scale(0.98); }
 
     .bookmark-btn {
       width: 44px;
@@ -413,13 +407,87 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: border-color 150ms ease, color 150ms ease;
     }
 
     .bookmark-btn[aria-pressed="true"] {
       color: var(--tg-accent);
       border-color: var(--tg-accent);
     }
+
+    /* Admin Kelola Arsip Panel (Hanya tampil untuk Admin ID) */
+    .admin-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 920px;
+    }
+
+    .admin-panel {
+      background-color: var(--tg-surface);
+      border: 1px solid var(--tg-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .admin-panel h2 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    .admin-note {
+      font-size: 0.84rem;
+      color: var(--tg-hint);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 0.78rem; font-weight: 600; color: var(--tg-hint); }
+    .field-full { grid-column: 1 / -1; }
+
+    .admin-form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--tg-border);
+    }
+
+    .admin-row:last-child { border-bottom: none; }
+    .admin-row-title { font-weight: 600; font-size: 0.9rem; }
+    .admin-row-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--tg-hint);
+      margin-top: 2px;
+    }
+    .admin-row-actions { display: flex; gap: 8px; }
 
     .empty-state {
       text-align: center;
@@ -429,17 +497,8 @@
       background-color: var(--tg-secondary-bg);
     }
 
-    .empty-state h2 {
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      margin-bottom: 8px;
-    }
-
-    .empty-state p {
-      color: var(--tg-hint);
-      font-size: 0.9rem;
-      margin-bottom: 18px;
-    }
+    .empty-state h2 { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 8px; }
+    .empty-state p { color: var(--tg-hint); font-size: 0.9rem; margin-bottom: 18px; }
 
     .toast {
       position: fixed;
@@ -455,13 +514,11 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
       transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 60;
-      max-width: min(92vw, 440px);
+      max-width: min(92vw, 460px);
       text-align: center;
     }
 
-    .toast.visible {
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.visible { transform: translateX(-50%) translateY(0); }
 
     .footer {
       max-width: 1240px;
@@ -484,6 +541,7 @@
       <nav class="topbar-nav" aria-label="Navigasi Arsip">
         <button type="button" class="nav-btn" id="tabAll" aria-pressed="true">Katalog</button>
         <button type="button" class="nav-btn" id="tabSaved" aria-pressed="false">Tersimpan (<span id="savedCount">0</span>)</button>
+        <button type="button" class="nav-btn" id="tabAdmin" aria-pressed="false" hidden>Kelola Arsip</button>
       </nav>
     </div>
   </header>
@@ -492,50 +550,125 @@
     <section class="hero">
       <div>
         <p class="greeting" id="userGreeting">Halo, Member</p>
-        <h1>Katalog &amp; Indeks Arsip Privat</h1>
-        <p class="hero-sub">Indeks pustaka resmi untuk channel galeri privat. Cari berdasarkan tema, outfit, durasi video, atau tanggal rilis dan lompat langsung ke postingan aslinya.</p>
+        <h1 id="pageHeading">Katalog &amp; Indeks Arsip Privat</h1>
+        <p class="hero-sub" id="pageSub">Indeks pustaka resmi untuk channel galeri privat. Cari berdasarkan tema, outfit, durasi video, atau tanggal rilis dan lompat langsung ke postingan aslinya.</p>
       </div>
       <div class="stats-row" id="catalogStats"></div>
     </section>
 
-    <section class="controls-bar" aria-label="Pencarian dan Filter Kategori">
-      <div class="input-wrap">
-        <span class="search-icon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        </span>
-        <input type="search" id="searchInput" class="search-input" placeholder="Cari judul, tag, seri, atau #ID pesan..." aria-label="Cari arsip" />
+    <!-- Tampilan Katalog & Tersimpan -->
+    <div id="catalogView">
+      <section class="controls-bar" aria-label="Pencarian dan Filter Kategori">
+        <div class="input-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input type="search" id="searchInput" class="search-input" placeholder="Cari judul, tag, seri, atau #ID pesan..." aria-label="Cari arsip" />
+        </div>
+        <select id="themeSelect" class="filter-select" aria-label="Filter Tema">
+          <option value="all">Semua Tema</option>
+        </select>
+        <select id="outfitSelect" class="filter-select" aria-label="Filter Outfit">
+          <option value="all">Semua Outfit</option>
+        </select>
+        <select id="monthSelect" class="filter-select" aria-label="Filter Bulan Rilis">
+          <option value="all">Semua Tanggal</option>
+        </select>
+        <select id="sortSelect" class="filter-select" aria-label="Urutkan Arsip">
+          <option value="newest">Rilis Terbaru</option>
+          <option value="oldest">Rilis Terlama</option>
+          <option value="longest">Durasi Terpanjang</option>
+          <option value="messageDesc">ID Pesan Terbaru</option>
+        </select>
+      </section>
+
+      <div class="duration-tabs" role="group" aria-label="Filter Format dan Durasi Video">
+        <button type="button" class="tab-btn active" data-duration="all">Semua Format</button>
+        <button type="button" class="tab-btn" data-duration="photo">Seri Foto</button>
+        <button type="button" class="tab-btn" data-duration="short">Video &lt; 5 Menit</button>
+        <button type="button" class="tab-btn" data-duration="medium">Video 5–15 Menit</button>
+        <button type="button" class="tab-btn" data-duration="long">Video 15+ Menit</button>
       </div>
-      <select id="themeSelect" class="filter-select" aria-label="Filter Tema">
-        <option value="all">Semua Tema</option>
-      </select>
-      <select id="outfitSelect" class="filter-select" aria-label="Filter Outfit">
-        <option value="all">Semua Outfit</option>
-      </select>
-      <select id="monthSelect" class="filter-select" aria-label="Filter Bulan Rilis">
-        <option value="all">Semua Tanggal</option>
-      </select>
-      <select id="sortSelect" class="filter-select" aria-label="Urutkan Arsip">
-        <option value="newest">Rilis Terbaru</option>
-        <option value="oldest">Rilis Terlama</option>
-        <option value="longest">Durasi Terpanjang</option>
-        <option value="messageDesc">ID Pesan Terbaru</option>
-      </select>
+
+      <div class="result-bar">
+        <span id="resultSummary">Menampilkan arsip</span>
+        <button type="button" id="resetBtn" class="reset-link" hidden>Reset Filter</button>
+      </div>
+
+      <section id="catalogGrid" class="grid" aria-live="polite"></section>
+    </div>
+
+    <!-- Tampilan Khusus Admin: Kelola Arsip (tersembunyi dari anggota biasa) -->
+    <section id="adminView" class="admin-section" hidden>
+      <div class="admin-panel">
+        <h2 id="adminFormHeading">Tambah / Edit Arsip Channel</h2>
+        <p class="admin-note" id="adminSyncNote">
+          Perubahan dikirim langsung ke Cloudflare Worker (diverifikasi tanda tangan Telegram Admin Anda) untuk memperbarui file catalog.json di GitHub Pages.
+        </p>
+
+        <form id="adminForm" novalidate>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="admTitle">Judul Seri / Postingan *</label>
+              <input id="admTitle" class="field-input" type="text" placeholder="Contoh: Velvet Balcony Session" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="admMsgId">ID Pesan Telegram *</label>
+              <input id="admMsgId" class="field-input" type="number" min="1" placeholder="Contoh: 915" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="admTheme">Tema *</label>
+              <input id="admTheme" class="field-input" type="text" placeholder="Contoh: Velvet Lounge" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="admOutfit">Outfit / Wardrobe *</label>
+              <input id="admOutfit" class="field-input" type="text" placeholder="Contoh: Silk Robe" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="admMediaType">Tipe Media *</label>
+              <select id="admMediaType" class="filter-select">
+                <option value="video">Video</option>
+                <option value="photo">Seri Foto</option>
+              </select>
+            </div>
+            <div class="field-group" id="admDurationWrap">
+              <label class="field-label" for="admDuration">Durasi Video (MM:SS) *</label>
+              <input id="admDuration" class="field-input" type="text" placeholder="Contoh: 14:20" />
+            </div>
+            <div class="field-group" id="admPhotoCountWrap" hidden>
+              <label class="field-label" for="admPhotoCount">Jumlah Foto *</label>
+              <input id="admPhotoCount" class="field-input" type="number" min="1" placeholder="Contoh: 48" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="admDate">Tanggal Rilis *</label>
+              <input id="admDate" class="field-input" type="date" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="admSeries">Kode Seri</label>
+              <input id="admSeries" class="field-input" type="text" placeholder="Contoh: SET-090" />
+            </div>
+            <div class="field-group field-full">
+              <label class="field-label" for="admTags">Tag Pencarian (pisahkan koma)</label>
+              <input id="admTags" class="field-input" type="text" placeholder="velvet, 4k, full-cut" />
+            </div>
+            <div class="field-group field-full">
+              <label class="field-label" for="admSummary">Deskripsi Singkat</label>
+              <input id="admSummary" class="field-input" type="text" placeholder="Catatan singkat mengenai isi arsip..." />
+            </div>
+          </div>
+
+          <div class="admin-form-actions">
+            <button type="submit" class="jump-btn" id="admSubmitBtn" style="flex:0 1 auto; min-width: 190px;">Simpan ke Katalog</button>
+            <button type="button" class="secondary-btn" id="admCancelEditBtn" hidden>Batal Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-panel">
+        <h2>Daftar Arsip Aktif (<span id="adminTotalCount">0</span>)</h2>
+        <div id="adminList" class="admin-list"></div>
+      </div>
     </section>
-
-    <div class="duration-tabs" role="group" aria-label="Filter Format dan Durasi Video">
-      <button type="button" class="tab-btn active" data-duration="all">Semua Format</button>
-      <button type="button" class="tab-btn" data-duration="photo">Seri Foto</button>
-      <button type="button" class="tab-btn" data-duration="short">Video &lt; 5 Menit</button>
-      <button type="button" class="tab-btn" data-duration="medium">Video 5–15 Menit</button>
-      <button type="button" class="tab-btn" data-duration="long">Video 15+ Menit</button>
-    </div>
-
-    <div class="result-bar">
-      <span id="resultSummary">Menampilkan arsip</span>
-      <button type="button" id="resetBtn" class="reset-link" hidden>Reset Filter</button>
-    </div>
-
-    <section id="catalogGrid" class="grid" aria-live="polite"></section>
   </main>
 
   <footer class="footer">
@@ -547,12 +680,15 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI CHANNEL PRIVAT & AUTO-SYNC KATALOG
-    // Catatan: Untuk link t.me/c/ID_Channel/ID_Pesan, hilangkan awalan -100
+    // KONFIGURASI CHANNEL PRIVAT, AUTO-SYNC & ADMIN KELOLA ARSIP
+    // Catatan: Tidak ada token rahasia di file ini. Autentikasi diverifikasi
+    // di Cloudflare Worker memakai tanda tangan Telegram WebApp initData.
     // =========================================================================
     const CHANNEL_ID = "1003296744170";
-    // Sumber data otomatis: './catalog.json' (GitHub Pages) atau URL Web App Google Apps Script
     const CATALOG_FEED_URL = "./catalog.json";
+    const ADMIN_USER_IDS = ["7688189958"];
+    const ADMIN_API_URL = "https://sync-katalog-bot.jauziaiagent.workers.dev/api/catalog";
+    const VALID_TONES = ['obsidian', 'amber', 'slate', 'burgundy', 'olive'];
 
     let ARCHIVE_DATA = [
   {
@@ -850,6 +986,10 @@
       }
     }
 
+    const isLocalPreview = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const previewAdminParam = isLocalPreview && new URLSearchParams(location.search).get('preview_admin') === '1';
+    let isAdmin = previewAdminParam;
+
     if (tg) {
       tg.ready();
       tg.expand();
@@ -860,6 +1000,10 @@
       const firstName = tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name;
       if (firstName) {
         document.getElementById('userGreeting').textContent = 'Halo, ' + firstName;
+      }
+      const userId = tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id;
+      if (userId && ADMIN_USER_IDS.includes(String(userId))) {
+        isAdmin = true;
       }
     }
 
@@ -883,13 +1027,45 @@
       stats: document.getElementById('catalogStats'),
       tabAll: document.getElementById('tabAll'),
       tabSaved: document.getElementById('tabSaved'),
+      tabAdmin: document.getElementById('tabAdmin'),
+      catalogView: document.getElementById('catalogView'),
+      adminView: document.getElementById('adminView'),
+      pageHeading: document.getElementById('pageHeading'),
       savedCount: document.getElementById('savedCount'),
-      toast: document.getElementById('toast')
+      toast: document.getElementById('toast'),
+      adminForm: document.getElementById('adminForm'),
+      adminList: document.getElementById('adminList'),
+      adminTotalCount: document.getElementById('adminTotalCount'),
+      adminFormHeading: document.getElementById('adminFormHeading'),
+      adminSyncNote: document.getElementById('adminSyncNote'),
+      admTitle: document.getElementById('admTitle'),
+      admMsgId: document.getElementById('admMsgId'),
+      admTheme: document.getElementById('admTheme'),
+      admOutfit: document.getElementById('admOutfit'),
+      admMediaType: document.getElementById('admMediaType'),
+      admDuration: document.getElementById('admDuration'),
+      admPhotoCount: document.getElementById('admPhotoCount'),
+      admDurationWrap: document.getElementById('admDurationWrap'),
+      admPhotoCountWrap: document.getElementById('admPhotoCountWrap'),
+      admDate: document.getElementById('admDate'),
+      admSeries: document.getElementById('admSeries'),
+      admTags: document.getElementById('admTags'),
+      admSummary: document.getElementById('admSummary'),
+      admSubmitBtn: document.getElementById('admSubmitBtn'),
+      admCancelEditBtn: document.getElementById('admCancelEditBtn'),
     };
+
+    if (isAdmin) {
+      els.tabAdmin.hidden = false;
+      els.admDate.value = new Date().toISOString().slice(0, 10);
+      if (!ADMIN_API_URL) {
+        els.adminSyncNote.textContent = 'URL Cloudflare Worker belum diisi saat ekspor. Isi URL Worker di Ekspor HTML agar perubahan tersimpan otomatis ke GitHub catalog.json.';
+      }
+    }
 
     function parseDurationSec(str) {
       if (!str) return 0;
-      const parts = str.split(':').map(Number);
+      const parts = String(str).split(':').map(Number);
       if (parts.length === 2) return parts[0] * 60 + parts[1];
       if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
       return 0;
@@ -897,13 +1073,14 @@
 
     function formatDateId(iso) {
       const m = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-      const p = iso.split('-').map(Number);
-      return p.length === 3 ? p[2] + ' ' + (m[p[1] - 1] || p[1]) + ' ' + p[0] : iso;
+      const p = String(iso || '').split('-').map(Number);
+      return p.length === 3 ? p[2] + ' ' + (m[p[1] - 1] || p[1]) + ' ' + p[0] : String(iso || '');
     }
 
     function buildTelegramUrl(messageId) {
       const cleanId = String(CHANNEL_ID).replace(/^-100/, '').replace(/\D/g, '');
-      return 'https://t.me/c/' + cleanId + '/' + messageId;
+      const cleanMsg = Math.max(1, Math.floor(Number(messageId) || 1));
+      return 'https://t.me/c/' + cleanId + '/' + cleanMsg;
     }
 
     let toastTimer = null;
@@ -911,7 +1088,7 @@
       els.toast.textContent = msg;
       els.toast.classList.add('visible');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => els.toast.classList.remove('visible'), 2800);
+      toastTimer = setTimeout(() => els.toast.classList.remove('visible'), 3200);
     }
 
     function jumpToPost(item) {
@@ -927,37 +1104,33 @@
       }
     }
 
+    function createEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = String(text);
+      return el;
+    }
+
     function populateFilters() {
       const prevTheme = els.theme.value;
       const prevOutfit = els.outfit.value;
       const prevMonth = els.month.value;
 
-      els.theme.innerHTML = '<option value="all">Semua Tema</option>';
-      els.outfit.innerHTML = '<option value="all">Semua Outfit</option>';
-      els.month.innerHTML = '<option value="all">Semua Tanggal</option>';
+      els.theme.textContent = '';
+      els.outfit.textContent = '';
+      els.month.textContent = '';
+
+      els.theme.appendChild(new Option('Semua Tema', 'all'));
+      els.outfit.appendChild(new Option('Semua Outfit', 'all'));
+      els.month.appendChild(new Option('Semua Tanggal', 'all'));
 
       const themes = [...new Set(ARCHIVE_DATA.map(i => i.theme).filter(Boolean))].sort();
       const outfits = [...new Set(ARCHIVE_DATA.map(i => i.outfit).filter(Boolean))].sort();
       const months = [...new Set(ARCHIVE_DATA.map(i => String(i.releaseDate || '').slice(0, 7)).filter(Boolean))].sort().reverse();
 
-      themes.forEach(t => {
-        const opt = document.createElement('option');
-        opt.value = t;
-        opt.textContent = t;
-        els.theme.appendChild(opt);
-      });
-      outfits.forEach(o => {
-        const opt = document.createElement('option');
-        opt.value = o;
-        opt.textContent = o;
-        els.outfit.appendChild(opt);
-      });
-      months.forEach(m => {
-        const opt = document.createElement('option');
-        opt.value = m;
-        opt.textContent = m;
-        els.month.appendChild(opt);
-      });
+      themes.forEach(t => els.theme.appendChild(new Option(t, t)));
+      outfits.forEach(o => els.outfit.appendChild(new Option(o, o)));
+      months.forEach(m => els.month.appendChild(new Option(m, m)));
 
       if (themes.includes(prevTheme)) els.theme.value = prevTheme;
       if (outfits.includes(prevOutfit)) els.outfit.value = prevOutfit;
@@ -965,12 +1138,20 @@
 
       const videoCount = ARCHIVE_DATA.filter(i => i.mediaType === 'video').length;
       const photoCount = ARCHIVE_DATA.length - videoCount;
-      els.stats.innerHTML =
-        '<span><strong>' + ARCHIVE_DATA.length + '</strong> Arsip</span>' +
-        '<span>·</span>' +
-        '<span><strong>' + videoCount + '</strong> Video</span>' +
-        '<span>·</span>' +
-        '<span><strong>' + photoCount + '</strong> Seri Foto</span>';
+
+      els.stats.textContent = '';
+      const addStat = (num, label) => {
+        const span = document.createElement('span');
+        const strong = createEl('strong', '', num);
+        span.appendChild(strong);
+        span.appendChild(document.createTextNode(' ' + label));
+        els.stats.appendChild(span);
+      };
+      addStat(ARCHIVE_DATA.length, 'Arsip');
+      els.stats.appendChild(createEl('span', '', '·'));
+      addStat(videoCount, 'Video');
+      els.stats.appendChild(createEl('span', '', '·'));
+      addStat(photoCount, 'Seri Foto');
     }
 
     async function loadLiveCatalog() {
@@ -984,10 +1165,9 @@
           ARCHIVE_DATA = remote;
           populateFilters();
           render();
+          if (isAdmin) renderAdminList();
         }
-      } catch (_) {
-        // Tetap gunakan ARCHIVE_DATA bawaan jika feed belum tersedia
-      }
+      } catch (_) {}
     }
 
     function toggleBookmark(id) {
@@ -1009,7 +1189,7 @@
         if (activeTab === 'saved' && !savedIds.has(item.id)) return false;
         if (theme !== 'all' && item.theme !== theme) return false;
         if (outfit !== 'all' && item.outfit !== outfit) return false;
-        if (month !== 'all' && item.releaseDate.slice(0, 7) !== month) return false;
+        if (month !== 'all' && String(item.releaseDate || '').slice(0, 7) !== month) return false;
         if (activeDuration === 'photo' && item.mediaType !== 'photo') return false;
         if (activeDuration !== 'all' && activeDuration !== 'photo') {
           if (item.mediaType !== 'video') return false;
@@ -1026,11 +1206,26 @@
       });
 
       return list.sort((a, b) => {
-        if (sort === 'oldest') return a.releaseDate.localeCompare(b.releaseDate);
+        if (sort === 'oldest') return String(a.releaseDate).localeCompare(String(b.releaseDate));
         if (sort === 'longest') return parseDurationSec(b.duration) - parseDurationSec(a.duration);
-        if (sort === 'messageDesc') return b.messageId - a.messageId;
-        return b.releaseDate.localeCompare(a.releaseDate);
+        if (sort === 'messageDesc') return Number(b.messageId) - Number(a.messageId);
+        return String(b.releaseDate).localeCompare(String(a.releaseDate));
       });
+    }
+
+    function createBookmarkIcon(saved) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('width', '18');
+      svg.setAttribute('height', '18');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', saved ? 'currentColor' : 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', 'm19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z');
+      svg.appendChild(path);
+      return svg;
     }
 
     function render() {
@@ -1046,20 +1241,16 @@
 
       els.summary.textContent = 'Menampilkan ' + items.length + ' dari ' + ARCHIVE_DATA.length + ' unggahan';
       els.resetBtn.hidden = !hasFilters;
-      els.grid.innerHTML = '';
+      els.grid.textContent = '';
 
       if (items.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'empty-state';
+        const empty = createEl('div', 'empty-state');
         empty.style.gridColumn = '1 / -1';
-        empty.innerHTML =
-          '<h2>Tidak ada arsip yang cocok</h2>' +
-          '<p>Coba ubah kata kunci pencarian atau reset filter kategori untuk melihat semua seri.</p>';
-        const btn = document.createElement('button');
+        empty.appendChild(createEl('h2', '', 'Tidak ada arsip yang cocok'));
+        empty.appendChild(createEl('p', '', 'Coba ubah kata kunci pencarian atau reset filter kategori untuk melihat semua seri.'));
+        const btn = createEl('button', 'jump-btn', 'Reset Semua Filter');
         btn.type = 'button';
-        btn.className = 'jump-btn';
         btn.style.maxWidth = '200px';
-        btn.textContent = 'Reset Semua Filter';
         btn.onclick = resetFilters;
         empty.appendChild(btn);
         els.grid.appendChild(empty);
@@ -1067,49 +1258,227 @@
       }
 
       items.forEach(item => {
-        const card = document.createElement('article');
-        card.className = 'card';
-
+        const card = createEl('article', 'card');
+        const safeTone = VALID_TONES.includes(item.tone) ? item.tone : 'obsidian';
         const formatLabel = item.mediaType === 'video'
-          ? 'Video · ' + item.duration
-          : 'Seri Foto · ' + item.photoCount + ' Foto';
+          ? 'Video · ' + (item.duration || '00:00')
+          : 'Seri Foto · ' + (item.photoCount || 0) + ' Foto';
+
+        const cover = createEl('div', 'cover cover-' + safeTone);
+        const coverTop = createEl('div', 'cover-top');
+        coverTop.appendChild(createEl('span', '', item.seriesCode || ('POST-' + item.messageId)));
+        coverTop.appendChild(createEl('span', '', '#' + item.messageId));
+        const coverBottom = createEl('div', 'cover-bottom');
+        coverBottom.appendChild(createEl('span', '', item.theme || 'Arsip'));
+        coverBottom.appendChild(createEl('span', 'cover-duration', formatLabel));
+        cover.appendChild(coverTop);
+        cover.appendChild(coverBottom);
+
+        const body = createEl('div', 'card-body');
+        const meta = createEl('div', 'meta-line');
+        meta.appendChild(createEl('span', '', item.outfit || 'Umum'));
+        meta.appendChild(createEl('span', '', formatDateId(item.releaseDate)));
+
+        const title = createEl('h2', 'card-title', item.title);
+        const summaryWrap = createEl('div', 'card-summary-wrap');
+        summaryWrap.appendChild(createEl('p', 'card-summary', item.summary || ''));
+        const tags = createEl('div', 'card-tags', (item.tags || []).map(t => '#' + t).join(' · '));
+
+        const actions = createEl('div', 'card-actions');
+        const jumpBtn = createEl('button', 'jump-btn', 'Buka di Channel →');
+        jumpBtn.type = 'button';
+        jumpBtn.addEventListener('click', () => jumpToPost(item));
 
         const saved = savedIds.has(item.id);
-        card.innerHTML =
-          '<div class="cover cover-' + (item.tone || 'obsidian') + '">' +
-            '<div class="cover-top">' +
-              '<span>' + item.seriesCode + '</span>' +
-              '<span>#' + item.messageId + '</span>' +
-            '</div>' +
-            '<div class="cover-bottom">' +
-              '<span>' + item.theme + '</span>' +
-              '<span class="cover-duration">' + formatLabel + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="card-body">' +
-            '<div class="meta-line">' +
-              '<span>' + item.outfit + '</span>' +
-              '<span aria-hidden="true">·</span>' +
-              '<span>' + formatDateId(item.releaseDate) + '</span>' +
-            '</div>' +
-            '<h2 class="card-title"></h2>' +
-            '<p class="card-summary"></p>' +
-            '<div class="card-tags"></div>' +
-            '<div class="card-actions">' +
-              '<button type="button" class="jump-btn">Buka di Channel →</button>' +
-              '<button type="button" class="bookmark-btn" aria-pressed="' + saved + '" aria-label="Simpan arsip">' +
-                '<svg width="18" height="18" viewBox="0 0 24 24" fill="' + (saved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>' +
-              '</button>' +
-            '</div>' +
-          '</div>';
+        const bmBtn = createEl('button', 'bookmark-btn');
+        bmBtn.type = 'button';
+        bmBtn.setAttribute('aria-pressed', String(saved));
+        bmBtn.setAttribute('aria-label', 'Simpan arsip ' + item.title);
+        bmBtn.appendChild(createBookmarkIcon(saved));
+        bmBtn.addEventListener('click', () => toggleBookmark(item.id));
 
-        card.querySelector('.card-title').textContent = item.title;
-        card.querySelector('.card-summary').textContent = item.summary;
-        card.querySelector('.card-tags').textContent = (item.tags || []).map(t => '#' + t).join(' · ');
-        card.querySelector('.jump-btn').addEventListener('click', () => jumpToPost(item));
-        card.querySelector('.bookmark-btn').addEventListener('click', () => toggleBookmark(item.id));
+        actions.appendChild(jumpBtn);
+        actions.appendChild(bmBtn);
+
+        body.appendChild(meta);
+        body.appendChild(title);
+        body.appendChild(summaryWrap);
+        body.appendChild(tags);
+        body.appendChild(actions);
+
+        card.appendChild(cover);
+        card.appendChild(body);
         els.grid.appendChild(card);
       });
+    }
+
+    // =========================================================================
+    // ADMIN KELOLA ARSIP (Terhubung ke Cloudflare Worker /api/catalog)
+    // =========================================================================
+    function resetAdminForm() {
+      els.adminForm.reset();
+      els.admDate.value = new Date().toISOString().slice(0, 10);
+      els.admMediaType.value = 'video';
+      els.admDurationWrap.hidden = false;
+      els.admPhotoCountWrap.hidden = true;
+      els.adminFormHeading.textContent = 'Tambah / Edit Arsip Channel';
+      els.admCancelEditBtn.hidden = true;
+    }
+
+    function fillAdminForm(item) {
+      els.admTitle.value = item.title || '';
+      els.admMsgId.value = String(item.messageId || '');
+      els.admTheme.value = item.theme || '';
+      els.admOutfit.value = item.outfit || '';
+      els.admMediaType.value = item.mediaType === 'photo' ? 'photo' : 'video';
+      els.admDuration.value = item.duration || '';
+      els.admPhotoCount.value = String(item.photoCount || '');
+      els.admDurationWrap.hidden = item.mediaType === 'photo';
+      els.admPhotoCountWrap.hidden = item.mediaType !== 'photo';
+      els.admDate.value = item.releaseDate || new Date().toISOString().slice(0, 10);
+      els.admSeries.value = item.seriesCode || '';
+      els.admTags.value = (item.tags || []).join(', ');
+      els.admSummary.value = item.summary || '';
+      els.adminFormHeading.textContent = 'Edit Postingan #' + item.messageId;
+      els.admCancelEditBtn.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function sendAdminMutation(payload) {
+      if (!ADMIN_API_URL) {
+        showToast('URL Worker belum diatur. Atur di Ekspor HTML terlebih dahulu.');
+        return false;
+      }
+      const initData = tg && tg.initData ? tg.initData : '';
+      if (!initData) {
+        showToast('Aksi ini hanya bisa disimpan saat dibuka dari aplikasi Telegram.');
+        return false;
+      }
+      els.admSubmitBtn.disabled = true;
+      try {
+        const res = await fetch(ADMIN_API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Telegram-Init-Data': initData,
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showToast('Gagal: ' + (data.error || ('HTTP ' + res.status)));
+          return false;
+        }
+        if (Array.isArray(data.items)) {
+          ARCHIVE_DATA = data.items;
+          populateFilters();
+          render();
+          renderAdminList();
+        }
+        showToast('Tersimpan ke GitHub catalog.json!');
+        return true;
+      } catch (err) {
+        showToast('Koneksi ke Worker gagal: ' + err.message);
+        return false;
+      } finally {
+        els.admSubmitBtn.disabled = false;
+      }
+    }
+
+    function renderAdminList() {
+      if (!isAdmin) return;
+      els.adminTotalCount.textContent = String(ARCHIVE_DATA.length);
+      els.adminList.textContent = '';
+
+      ARCHIVE_DATA.forEach(item => {
+        const row = createEl('div', 'admin-row');
+        const info = createEl('div');
+        info.appendChild(createEl('div', 'admin-row-title', item.title));
+        info.appendChild(createEl('div', 'admin-row-meta', '#' + item.messageId + ' · ' + item.theme + ' · ' + item.outfit + ' · ' + formatDateId(item.releaseDate)));
+
+        const btns = createEl('div', 'admin-row-actions');
+        const editBtn = createEl('button', 'secondary-btn', 'Edit');
+        editBtn.type = 'button';
+        editBtn.addEventListener('click', () => fillAdminForm(item));
+
+        const delBtn = createEl('button', 'danger-btn', 'Hapus');
+        delBtn.type = 'button';
+        let confirmArmed = false;
+        let confirmTimer = null;
+        delBtn.addEventListener('click', async () => {
+          if (!confirmArmed) {
+            confirmArmed = true;
+            delBtn.textContent = 'Yakin Hapus?';
+            clearTimeout(confirmTimer);
+            confirmTimer = setTimeout(() => {
+              confirmArmed = false;
+              delBtn.textContent = 'Hapus';
+            }, 3500);
+            return;
+          }
+          clearTimeout(confirmTimer);
+          confirmArmed = false;
+          delBtn.disabled = true;
+          await sendAdminMutation({ action: 'delete', messageId: item.messageId });
+          delBtn.disabled = false;
+          delBtn.textContent = 'Hapus';
+        });
+
+        btns.appendChild(editBtn);
+        btns.appendChild(delBtn);
+        row.appendChild(info);
+        row.appendChild(btns);
+        els.adminList.appendChild(row);
+      });
+    }
+
+    if (isAdmin) {
+      els.admMediaType.addEventListener('change', () => {
+        const isPhoto = els.admMediaType.value === 'photo';
+        els.admDurationWrap.hidden = isPhoto;
+        els.admPhotoCountWrap.hidden = !isPhoto;
+      });
+      els.admCancelEditBtn.addEventListener('click', resetAdminForm);
+      els.adminForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const mediaType = els.admMediaType.value === 'photo' ? 'photo' : 'video';
+        const messageId = Number(els.admMsgId.value);
+        const item = {
+          id: 'tg-' + messageId,
+          seriesCode: els.admSeries.value.trim() || ('POST-' + messageId),
+          title: els.admTitle.value.trim(),
+          theme: els.admTheme.value.trim(),
+          outfit: els.admOutfit.value.trim(),
+          mediaType,
+          duration: mediaType === 'video' ? els.admDuration.value.trim() : '',
+          photoCount: mediaType === 'photo' ? Number(els.admPhotoCount.value || 0) : 0,
+          releaseDate: els.admDate.value.trim(),
+          messageId,
+          tags: els.admTags.value.split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean),
+          summary: els.admSummary.value.trim(),
+        };
+        const ok = await sendAdminMutation({ action: 'upsert', item });
+        if (ok) resetAdminForm();
+      });
+    }
+
+    function setActiveView(view) {
+      activeTab = view;
+      els.tabAll.setAttribute('aria-pressed', String(view === 'all'));
+      els.tabSaved.setAttribute('aria-pressed', String(view === 'saved'));
+      els.tabAdmin.setAttribute('aria-pressed', String(view === 'admin'));
+      els.catalogView.hidden = view === 'admin';
+      els.adminView.hidden = view !== 'admin';
+      if (view === 'admin') {
+        els.pageHeading.textContent = 'Kelola Arsip Channel (Admin)';
+        renderAdminList();
+      } else if (view === 'saved') {
+        els.pageHeading.textContent = 'Koleksi Arsip Tersimpan';
+        render();
+      } else {
+        els.pageHeading.textContent = 'Katalog & Indeks Arsip Privat';
+        render();
+      }
     }
 
     function resetFilters() {
@@ -1139,19 +1508,9 @@
       });
     });
 
-    els.tabAll.addEventListener('click', () => {
-      activeTab = 'all';
-      els.tabAll.setAttribute('aria-pressed', 'true');
-      els.tabSaved.setAttribute('aria-pressed', 'false');
-      render();
-    });
-
-    els.tabSaved.addEventListener('click', () => {
-      activeTab = 'saved';
-      els.tabAll.setAttribute('aria-pressed', 'false');
-      els.tabSaved.setAttribute('aria-pressed', 'true');
-      render();
-    });
+    els.tabAll.addEventListener('click', () => setActiveView('all'));
+    els.tabSaved.addEventListener('click', () => setActiveView('saved'));
+    els.tabAdmin.addEventListener('click', () => { if (isAdmin) setActiveView('admin'); });
 
     populateFilters();
     render();
