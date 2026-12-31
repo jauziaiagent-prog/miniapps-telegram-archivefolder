@@ -1,26 +1,5 @@
 [
   {
-    "id": "arc-01",
-    "seriesCode": "SET-084",
-    "title": "Velvet Shadows: Suite 402",
-    "theme": "Velvet Lounge",
-    "outfit": "Silk Robe",
-    "mediaType": "video",
-    "duration": "18:40",
-    "photoCount": 24,
-    "releaseDate": "2026-12-26",
-    "messageId": 894,
-    "tags": [
-      "velvet",
-      "chiaroscuro",
-      "full-cut",
-      "4k",
-      "suite"
-    ],
-    "summary": "Sesi sinematik penuh di lounge velvet dengan pencahayaan tirai jendela sore dan audio binaural asli.",
-    "tone": "obsidian"
-  },
-  {
     "id": "arc-02",
     "seriesCode": "SET-083",
     "title": "Champagne Silk & Obsidian",
