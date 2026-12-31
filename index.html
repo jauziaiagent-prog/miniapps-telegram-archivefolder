@@ -48,25 +48,24 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background-color: color-mix(in srgb, var(--tg-bg) 90%, transparent);
-      backdrop-filter: blur(12px);
+      background-color: var(--tg-bg);
       border-bottom: 1px solid var(--tg-border);
     }
 
     .topbar-inner {
-      max-width: 1240px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 0 16px;
-      height: 56px;
+      padding: 0 12px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
     }
 
     .brand {
       font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: var(--tg-text);
@@ -77,7 +76,7 @@
     .topbar-nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
     }
 
     .nav-btn {
@@ -85,11 +84,11 @@
       border: none;
       color: var(--tg-hint);
       font-family: var(--font-sans);
-      font-size: 0.875rem;
-      font-weight: 500;
+      font-size: 0.8125rem;
+      font-weight: 600;
       cursor: pointer;
-      padding: 8px 2px;
-      min-height: 44px;
+      padding: 6px 2px;
+      min-height: 40px;
       border-bottom: 2px solid transparent;
       white-space: nowrap;
       transition: color 150ms ease, border-color 150ms ease;
@@ -99,50 +98,42 @@
     .nav-btn[aria-pressed="true"] { border-bottom-color: var(--tg-accent); }
 
     .container {
-      max-width: 1240px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 14px 12px calc(104px + env(safe-area-inset-bottom, 0px));
     }
 
     .hero {
-      padding-bottom: 20px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--tg-border);
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
     }
 
     .greeting {
-      font-size: 0.8125rem;
+      font-size: 0.78rem;
       color: var(--tg-accent);
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 2px;
     }
 
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-size: clamp(1.55rem, 6vw, 2.25rem);
       font-weight: 600;
-      line-height: 1.1;
+      line-height: 1.12;
       text-wrap: balance;
-      margin-bottom: 8px;
-    }
-
-    .hero-sub {
-      color: var(--tg-hint);
-      font-size: 0.9rem;
-      line-height: 1.55;
-      max-width: 62ch;
     }
 
     .stats-row {
       display: flex;
       align-items: center;
-      gap: 16px;
-      font-size: 0.8125rem;
+      gap: 10px;
+      font-size: 0.78rem;
       color: var(--tg-hint);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -150,24 +141,12 @@
 
     .stats-row strong { color: var(--tg-text); font-weight: 600; }
 
-    .controls-bar {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    @media (min-width: 768px) {
-      .controls-bar {
-        grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr;
-        align-items: center;
-      }
-    }
-
+    /* Search & View Mode Toolbar */
     .input-wrap {
       position: relative;
       display: flex;
       align-items: center;
+      margin-bottom: 10px;
     }
 
     .search-input, .filter-select, .field-input {
@@ -177,7 +156,7 @@
       color: var(--tg-text);
       border: 1px solid var(--tg-border);
       border-radius: var(--radius-md);
-      padding: 0 14px;
+      padding: 0 12px;
       font-family: var(--font-sans);
       font-size: 0.875rem;
       outline: none;
@@ -197,68 +176,63 @@
       border-color: var(--tg-accent);
     }
 
-    .duration-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 18px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .tab-btn {
-      min-height: 40px;
-      padding: 0 14px;
-      border-radius: 10px;
-      border: 1px solid var(--tg-border);
-      background-color: var(--tg-secondary-bg);
-      color: var(--tg-hint);
-      font-family: var(--font-sans);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
-    }
-
-    .tab-btn:hover { color: var(--tg-text); border-color: var(--tg-border-strong); }
-    .tab-btn.active {
-      background-color: var(--tg-accent);
-      color: var(--tg-accent-text);
-      border-color: var(--tg-accent);
-      font-weight: 600;
-    }
-
-    .result-bar {
+    .toolbar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
-      font-size: 0.8125rem;
-      color: var(--tg-hint);
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
-    .reset-link {
-      background: transparent;
+    .result-text {
+      font-size: 0.78rem;
+      color: var(--tg-hint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--tg-secondary-bg);
+      border: 1px solid var(--tg-border);
+      border-radius: 11px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      min-height: 34px;
+      padding: 0 9px;
       border: none;
-      color: var(--tg-accent);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--tg-hint);
       font-family: var(--font-sans);
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 6px 4px;
-      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+    .view-btn[aria-pressed="true"] {
+      background-color: var(--tg-accent);
+      color: var(--tg-accent-text);
     }
 
-    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    /* =====================================================================
+       4 CATALOG LAYOUT MODES (1 Kartu, Default: 2 Kartu, 3 Kartu, List Detail)
+       ALL IMAGES ARE 100% SHARP (ZERO BLUR, ZERO FOG OVERLAYS)
+       ===================================================================== */
+    .catalog-grid { display: grid; }
+    .catalog-grid.mode-grid1 { grid-template-columns: 1fr; gap: 14px; }
+    .catalog-grid.mode-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .catalog-grid.mode-grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .catalog-grid.mode-list { display: flex; flex-direction: column; gap: 10px; }
 
     .card {
       background-color: var(--tg-surface);
@@ -267,20 +241,45 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 160ms ease, transform 160ms ease;
+      min-width: 0;
     }
 
-    .card:hover { border-color: var(--tg-border-strong); transform: translateY(-2px); }
+    .mode-grid3 .card { border-radius: 12px; }
+    .mode-list .card { flex-direction: row; align-items: stretch; }
 
     .cover {
       position: relative;
-      aspect-ratio: 16 / 10;
+      width: 100%;
       overflow: hidden;
+      cursor: pointer;
+      border-bottom: 1px solid var(--tg-border);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 14px;
-      border-bottom: 1px solid var(--tg-border);
+    }
+
+    .mode-grid1 .cover { aspect-ratio: 4 / 3; }
+    .mode-grid2 .cover { aspect-ratio: 4 / 5; }
+    .mode-grid3 .cover { aspect-ratio: 3 / 4; }
+    .mode-list .cover {
+      width: 108px;
+      min-height: 118px;
+      flex-shrink: 0;
+      border-bottom: none;
+      border-right: 1px solid var(--tg-border);
+    }
+
+    @media (min-width: 520px) {
+      .mode-list .cover { width: 136px; }
+    }
+
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: none !important;
+      -webkit-filter: none !important;
     }
 
     .cover-obsidian { background: radial-gradient(circle at 80% 20%, #2d2620 0%, #14161b 65%); }
@@ -289,52 +288,139 @@
     .cover-burgundy { background: radial-gradient(circle at 75% 20%, #442029 0%, #151216 68%); }
     .cover-olive { background: radial-gradient(circle at 80% 25%, #27342b 0%, #131615 68%); }
 
-    .cover-top, .cover-bottom {
+    .cover-art {
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mode-grid1 .cover-art { padding: 14px; }
+    .mode-grid3 .cover-art { padding: 7px; }
+
+    .cover-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
-      color: rgba(243, 241, 237, 0.78);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: rgba(243, 241, 237, 0.8);
     }
 
-    .cover-top { font-family: var(--font-mono); }
-    .cover-duration {
+    .cover-theme {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #f3f1ed;
+      line-height: 1.15;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding-bottom: 18px;
+    }
+
+    .mode-grid1 .cover-theme { font-size: 1.5rem; padding-bottom: 24px; }
+    .mode-grid3 .cover-theme { font-size: 0.85rem; padding-bottom: 18px; }
+
+    /* Sharp solid corner label (zero blur, zero gradient fog over photo) */
+    .cover-badge {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background-color: rgba(17, 19, 23, 0.86);
+      color: #f3f1ed;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      color: #f3f1ed;
+      font-size: 0.65rem;
       font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 6px;
+      pointer-events: none;
     }
 
+    .mode-grid1 .cover-badge { font-size: 0.74rem; padding: 3px 8px; right: 10px; bottom: 10px; }
+
+    .grid3-bm {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 7px;
+      background-color: rgba(17, 19, 23, 0.82);
+      color: #f3f1ed;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .grid3-bm[aria-pressed="true"] { color: var(--tg-accent); }
+
     .card-body {
-      padding: 16px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 10px;
+      min-width: 0;
+      gap: 6px;
     }
 
+    .mode-grid1 .card-body { padding: 14px 16px; gap: 8px; }
+    .mode-grid3 .card-body { padding: 7px 8px; gap: 3px; cursor: pointer; }
+    .mode-list .card-body { padding: 10px 12px; gap: 6px; justify-content: space-between; }
+
     .meta-line {
-      font-size: 0.78rem;
+      font-size: 0.68rem;
       color: var(--tg-hint);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-variant-numeric: tabular-nums;
     }
 
+    .mode-grid1 .meta-line { font-size: 0.76rem; }
+    .meta-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meta-id { font-family: var(--font-mono); flex-shrink: 0; }
+
     .card-title {
       font-family: var(--font-display);
-      font-size: 1.35rem;
+      font-size: 1.05rem;
       font-weight: 600;
       line-height: 1.2;
       color: var(--tg-text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
     }
 
-    .card-summary-wrap { flex: 1; }
+    .mode-grid1 .card-title { font-size: 1.4rem; }
+    .mode-grid3 .card-title {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      line-height: 1.3;
+    }
+    .mode-list .card-title { font-size: 1.12rem; }
+
+    .card-sub {
+      font-size: 0.7rem;
+      color: var(--tg-hint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-grid3 .card-sub { font-family: var(--font-mono); font-size: 0.63rem; }
+
     .card-summary {
-      font-size: 0.84rem;
-      line-height: 1.55;
+      font-size: 0.8rem;
+      line-height: 1.48;
       color: var(--tg-hint);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -343,7 +429,7 @@
     }
 
     .card-tags {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--tg-hint);
       font-family: var(--font-mono);
       white-space: nowrap;
@@ -354,25 +440,34 @@
     .card-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding-top: 10px;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
       border-top: 1px solid var(--tg-border);
     }
 
+    .mode-list .card-actions {
+      border-top: none;
+      padding-top: 4px;
+      justify-content: space-between;
+    }
+
     .jump-btn, .secondary-btn, .danger-btn {
-      min-height: 44px;
+      min-height: 38px;
       border-radius: 10px;
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 0 14px;
+      gap: 6px;
+      padding: 0 12px;
       transition: opacity 150ms ease, transform 150ms ease;
     }
+
+    .mode-grid1 .jump-btn { min-height: 44px; font-size: 0.85rem; }
 
     .jump-btn {
       flex: 1;
@@ -381,23 +476,27 @@
       color: var(--tg-accent-text);
     }
 
+    .mode-list .jump-btn { flex: 0 0 auto; min-height: 36px; padding: 0 12px; }
+
     .secondary-btn {
       border: 1px solid var(--tg-border-strong);
       background-color: var(--tg-secondary-bg);
       color: var(--tg-text);
+      min-height: 42px;
     }
 
     .danger-btn {
       border: 1px solid color-mix(in srgb, var(--tg-danger) 45%, transparent);
       background-color: transparent;
       color: var(--tg-danger);
+      min-height: 40px;
     }
 
     .jump-btn:active, .secondary-btn:active { transform: scale(0.98); }
 
     .bookmark-btn {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
       border-radius: 10px;
       border: 1px solid var(--tg-border);
@@ -409,81 +508,248 @@
       justify-content: center;
     }
 
+    .mode-grid1 .bookmark-btn { width: 44px; height: 44px; }
+    .mode-list .bookmark-btn { width: 36px; height: 36px; }
     .bookmark-btn[aria-pressed="true"] {
       color: var(--tg-accent);
       border-color: var(--tg-accent);
     }
 
-    /* Admin Kelola Arsip Panel (Hanya tampil untuk Admin ID) */
-    .admin-section {
+    /* =====================================================================
+       FLOATING FILTER BAR / FAB + SLIDE-UP BOTTOM SHEET
+       ===================================================================== */
+    .fab-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
       display: flex;
-      flex-direction: column;
-      gap: 20px;
-      max-width: 920px;
+      justify-content: center;
+      padding: 0 12px;
+      pointer-events: none;
     }
 
+    .fab-bar {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--tg-surface);
+      border: 1px solid var(--tg-border-strong);
+      border-radius: 18px;
+      padding: 6px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    .fab-primary {
+      min-height: 42px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--tg-accent);
+      color: var(--tg-accent-text);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .fab-secondary {
+      min-height: 42px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--tg-secondary-bg);
+      color: var(--tg-text);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .fab-reset {
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--tg-secondary-bg);
+      color: var(--tg-hint);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 520px;
+      max-height: 86dvh;
+      background-color: var(--tg-surface);
+      border-top: 1px solid var(--tg-border-strong);
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 5px;
+      border-radius: 99px;
+      background-color: var(--tg-border-strong);
+      margin: 10px auto 4px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px 12px;
+      border-bottom: 1px solid var(--tg-border);
+    }
+
+    .sheet-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .sheet-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--tg-border);
+      background-color: var(--tg-secondary-bg);
+      color: var(--tg-text);
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sheet-group-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--tg-hint);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .duration-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--tg-border);
+      background-color: var(--tg-secondary-bg);
+      color: var(--tg-text);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background-color: var(--tg-accent);
+      color: var(--tg-accent-text);
+      border-color: var(--tg-accent);
+      font-weight: 700;
+    }
+
+    .sheet-footer {
+      display: flex;
+      gap: 10px;
+      padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--tg-border);
+    }
+
+    /* Admin Kelola Arsip Panel (Hanya tampil untuk Admin ID) */
+    .admin-section { display: flex; flex-direction: column; gap: 16px; }
     .admin-panel {
       background-color: var(--tg-surface);
       border: 1px solid var(--tg-border);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 16px;
     }
 
     .admin-panel h2 {
       font-family: var(--font-display);
-      font-size: 1.65rem;
+      font-size: 1.5rem;
       margin-bottom: 6px;
     }
 
     .admin-note {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--tg-hint);
       line-height: 1.5;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .form-grid { grid-template-columns: 1fr 1fr; }
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 560px) { .form-grid { grid-template-columns: 1fr 1fr; } }
 
     .field-group { display: flex; flex-direction: column; gap: 6px; }
-    .field-label { font-size: 0.78rem; font-weight: 600; color: var(--tg-hint); }
+    .field-label { font-size: 0.76rem; font-weight: 600; color: var(--tg-hint); }
     .field-full { grid-column: 1 / -1; }
 
     .admin-form-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
       align-items: center;
     }
 
-    .admin-list {
-      display: flex;
-      flex-direction: column;
-    }
-
+    .admin-list { display: flex; flex-direction: column; }
     .admin-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 12px 0;
       border-bottom: 1px solid var(--tg-border);
     }
-
     .admin-row:last-child { border-bottom: none; }
-    .admin-row-title { font-weight: 600; font-size: 0.9rem; }
+    .admin-row-title { font-weight: 600; font-size: 0.88rem; }
     .admin-row-meta {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--tg-hint);
       margin-top: 2px;
     }
@@ -491,45 +757,45 @@
 
     .empty-state {
       text-align: center;
-      padding: 56px 20px;
+      padding: 44px 16px;
       border: 1px solid var(--tg-border);
       border-radius: var(--radius-lg);
       background-color: var(--tg-secondary-bg);
     }
 
-    .empty-state h2 { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 8px; }
-    .empty-state p { color: var(--tg-hint); font-size: 0.9rem; margin-bottom: 18px; }
+    .empty-state h2 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 8px; }
+    .empty-state p { color: var(--tg-hint); font-size: 0.85rem; margin-bottom: 16px; line-height: 1.5; }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%) translateY(120%);
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(150%);
       background-color: var(--tg-surface);
       color: var(--tg-text);
       border: 1px solid var(--tg-border-strong);
       border-radius: 12px;
-      padding: 12px 18px;
-      font-size: 0.84rem;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
       transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 60;
-      max-width: min(92vw, 460px);
+      max-width: min(92vw, 440px);
       text-align: center;
     }
 
     .toast.visible { transform: translateX(-50%) translateY(0); }
 
     .footer {
-      max-width: 1240px;
-      margin: 24px auto 0;
-      padding: 18px 16px 32px;
+      max-width: 780px;
+      margin: 12px auto 0;
+      padding: 16px 12px calc(88px + env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--tg-border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.78rem;
+      gap: 8px;
+      font-size: 0.74rem;
       color: var(--tg-hint);
     }
   </style>
@@ -540,8 +806,8 @@
       <a href="#top" class="brand">Galeri ibn</a>
       <nav class="topbar-nav" aria-label="Navigasi Arsip">
         <button type="button" class="nav-btn" id="tabAll" aria-pressed="true">Katalog</button>
-        <button type="button" class="nav-btn" id="tabSaved" aria-pressed="false">Tersimpan (<span id="savedCount">0</span>)</button>
-        <button type="button" class="nav-btn" id="tabAdmin" aria-pressed="false" hidden>Kelola Arsip</button>
+        <button type="button" class="nav-btn" id="tabSaved" aria-pressed="false">Simpan (<span id="savedCount">0</span>)</button>
+        <button type="button" class="nav-btn" id="tabAdmin" aria-pressed="false" hidden>Kelola</button>
       </nav>
     </div>
   </header>
@@ -550,52 +816,31 @@
     <section class="hero">
       <div>
         <p class="greeting" id="userGreeting">Halo, Member</p>
-        <h1 id="pageHeading">Katalog &amp; Indeks Arsip Privat</h1>
-        <p class="hero-sub" id="pageSub">Indeks pustaka resmi untuk channel galeri privat. Cari berdasarkan tema, outfit, durasi video, atau tanggal rilis dan lompat langsung ke postingan aslinya.</p>
+        <h1 id="pageHeading">Katalog &amp; Indeks Arsip</h1>
       </div>
       <div class="stats-row" id="catalogStats"></div>
     </section>
 
     <!-- Tampilan Katalog & Tersimpan -->
     <div id="catalogView">
-      <section class="controls-bar" aria-label="Pencarian dan Filter Kategori">
-        <div class="input-wrap">
-          <span class="search-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          </span>
-          <input type="search" id="searchInput" class="search-input" placeholder="Cari judul, tag, seri, atau #ID pesan..." aria-label="Cari arsip" />
+      <div class="input-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input type="search" id="searchInput" class="search-input" placeholder="Cari judul, tema, outfit, atau #ID..." aria-label="Cari arsip" />
+      </div>
+
+      <div class="toolbar-row">
+        <span id="resultSummary" class="result-text">0 / 0 unggahan</span>
+        <div class="view-switcher" role="group" aria-label="Pilih tampilan katalog">
+          <button type="button" class="view-btn" data-view="grid1" aria-pressed="false" aria-label="Tampilan 1 Kartu">1</button>
+          <button type="button" class="view-btn" data-view="grid2" aria-pressed="true" aria-label="Tampilan 2 Kartu">2</button>
+          <button type="button" class="view-btn" data-view="grid3" aria-pressed="false" aria-label="Tampilan 3 Kartu">3</button>
+          <button type="button" class="view-btn" data-view="list" aria-pressed="false" aria-label="Tampilan List Detail">List</button>
         </div>
-        <select id="themeSelect" class="filter-select" aria-label="Filter Tema">
-          <option value="all">Semua Tema</option>
-        </select>
-        <select id="outfitSelect" class="filter-select" aria-label="Filter Outfit">
-          <option value="all">Semua Outfit</option>
-        </select>
-        <select id="monthSelect" class="filter-select" aria-label="Filter Bulan Rilis">
-          <option value="all">Semua Tanggal</option>
-        </select>
-        <select id="sortSelect" class="filter-select" aria-label="Urutkan Arsip">
-          <option value="newest">Rilis Terbaru</option>
-          <option value="oldest">Rilis Terlama</option>
-          <option value="longest">Durasi Terpanjang</option>
-          <option value="messageDesc">ID Pesan Terbaru</option>
-        </select>
-      </section>
-
-      <div class="duration-tabs" role="group" aria-label="Filter Format dan Durasi Video">
-        <button type="button" class="tab-btn active" data-duration="all">Semua Format</button>
-        <button type="button" class="tab-btn" data-duration="photo">Seri Foto</button>
-        <button type="button" class="tab-btn" data-duration="short">Video &lt; 5 Menit</button>
-        <button type="button" class="tab-btn" data-duration="medium">Video 5–15 Menit</button>
-        <button type="button" class="tab-btn" data-duration="long">Video 15+ Menit</button>
       </div>
 
-      <div class="result-bar">
-        <span id="resultSummary">Menampilkan arsip</span>
-        <button type="button" id="resetBtn" class="reset-link" hidden>Reset Filter</button>
-      </div>
-
-      <section id="catalogGrid" class="grid" aria-live="polite"></section>
+      <section id="catalogGrid" class="catalog-grid mode-grid2" aria-live="polite"></section>
     </div>
 
     <!-- Tampilan Khusus Admin: Kelola Arsip (tersembunyi dari anggota biasa) -->
@@ -648,6 +893,10 @@
               <input id="admSeries" class="field-input" type="text" placeholder="Contoh: SET-090" />
             </div>
             <div class="field-group field-full">
+              <label class="field-label" for="admCover">URL Gambar Cover (Opsional — tampil tajam tanpa blur)</label>
+              <input id="admCover" class="field-input" type="url" placeholder="https://... (opsional)" />
+            </div>
+            <div class="field-group field-full">
               <label class="field-label" for="admTags">Tag Pencarian (pisahkan koma)</label>
               <input id="admTags" class="field-input" type="text" placeholder="velvet, 4k, full-cut" />
             </div>
@@ -658,7 +907,7 @@
           </div>
 
           <div class="admin-form-actions">
-            <button type="submit" class="jump-btn" id="admSubmitBtn" style="flex:0 1 auto; min-width: 190px;">Simpan ke Katalog</button>
+            <button type="submit" class="jump-btn" id="admSubmitBtn" style="flex:0 1 auto; min-width: 170px; min-height: 44px;">Simpan ke Katalog</button>
             <button type="button" class="secondary-btn" id="admCancelEditBtn" hidden>Batal Edit</button>
             <button type="button" class="secondary-btn" id="admCheckSyncBtn">Cek Status Auto-Sync</button>
           </div>
@@ -674,17 +923,87 @@
   </main>
 
   <footer class="footer">
-    <span>Galeri ibn · Channel Privat ID 3296744170</span>
-    <span>Klik judul untuk melompat langsung ke postingan di Telegram</span>
+    <span>Galeri ibn · Channel ID 3296744170</span>
+    <span>Ketuk kartu untuk melompat langsung ke Telegram</span>
   </footer>
+
+  <!-- Floating Filter Bar / FAB -->
+  <div id="fabWrap" class="fab-wrap" aria-label="Floating Filter Bar">
+    <div class="fab-bar">
+      <button type="button" id="fabFilterBtn" class="fab-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" x2="20" y1="6" y2="6"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="11" x2="13" y1="18" y2="18"/></svg>
+        <span id="fabFilterLabel">Filter</span>
+      </button>
+      <button type="button" id="fabViewBtn" class="fab-secondary" aria-label="Ubah tampilan katalog">2 Kartu</button>
+      <button type="button" id="fabResetBtn" class="fab-reset" aria-label="Reset semua filter" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Slide-Up Filter Bottom Sheet -->
+  <div id="filterSheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="Filter Arsip" hidden>
+    <div id="filterSheetPanel" class="sheet-panel">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2>Filter &amp; Urutkan</h2>
+        <button type="button" id="closeFilterSheetBtn" class="sheet-close" aria-label="Tutup filter">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div>
+          <span class="sheet-group-label">Format &amp; Durasi Video</span>
+          <div class="duration-grid" role="group" aria-label="Filter Format dan Durasi Video">
+            <button type="button" class="tab-btn active" data-duration="all">Semua Format</button>
+            <button type="button" class="tab-btn" data-duration="photo">Seri Foto</button>
+            <button type="button" class="tab-btn" data-duration="short">Video &lt; 5m</button>
+            <button type="button" class="tab-btn" data-duration="medium">Video 5–15m</button>
+            <button type="button" class="tab-btn" data-duration="long" style="grid-column: 1 / -1;">Video 15+ Menit</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="sheet-group-label" for="themeSelect">Tema Galeri</label>
+          <select id="themeSelect" class="filter-select" aria-label="Filter Tema">
+            <option value="all">Semua Tema</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="sheet-group-label" for="outfitSelect">Outfit / Wardrobe</label>
+          <select id="outfitSelect" class="filter-select" aria-label="Filter Outfit">
+            <option value="all">Semua Outfit</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="sheet-group-label" for="monthSelect">Bulan Rilis</label>
+          <select id="monthSelect" class="filter-select" aria-label="Filter Bulan Rilis">
+            <option value="all">Semua Tanggal</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="sheet-group-label" for="sortSelect">Urutkan Berdasarkan</label>
+          <select id="sortSelect" class="filter-select" aria-label="Urutkan Arsip">
+            <option value="newest">Rilis Terbaru</option>
+            <option value="oldest">Rilis Terlama</option>
+            <option value="longest">Durasi Terpanjang</option>
+            <option value="messageDesc">ID Pesan Terbaru</option>
+          </select>
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <button type="button" id="resetBtn" class="secondary-btn" style="flex:0 0 auto;">Reset</button>
+        <button type="button" id="applyFilterBtn" class="jump-btn" style="min-height:44px;">Tampilkan Arsip</button>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     // =========================================================================
     // KONFIGURASI CHANNEL PRIVAT, AUTO-SYNC & ADMIN KELOLA ARSIP
-    // Catatan: Tidak ada token rahasia di file ini. Autentikasi diverifikasi
-    // di Cloudflare Worker memakai tanda tangan Telegram WebApp initData.
     // =========================================================================
     const CHANNEL_ID = "3296744170";
     const CATALOG_FEED_URL = "./catalog.json";
@@ -692,6 +1011,8 @@
     const WORKER_BASE_URL = "https://sync-katalog-bot.jauziaiagent.workers.dev";
     const ADMIN_API_URL = "https://sync-katalog-bot.jauziaiagent.workers.dev/api/catalog";
     const VALID_TONES = ['obsidian', 'amber', 'slate', 'burgundy', 'olive'];
+    const VIEW_MODES = ['grid2', 'grid3', 'list', 'grid1'];
+    const VIEW_LABELS = { grid1: '1 Kartu', grid2: '2 Kartu', grid3: '3 Kartu', list: 'List' };
 
     let ARCHIVE_DATA = [];
 
@@ -764,12 +1085,16 @@
     }
 
     // =========================================================================
-    // STATE, FILTER, PENCARIAN & DEEP LINK JUMP (t.me/c/ID_Channel/ID_Pesan)
+    // STATE, VIEW MODE (DEFAULT: 2 KARTU), FLOATING FILTER BAR & DEEP LINK
     // =========================================================================
     const STORAGE_KEY = 'smart_archive_bookmarks_v1';
+    const VIEW_STORAGE_KEY = 'smart_archive_view_mode_v1';
     let savedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
     let activeTab = 'all';
     let activeDuration = 'all';
+    let viewMode = VIEW_MODES.includes(localStorage.getItem(VIEW_STORAGE_KEY))
+      ? localStorage.getItem(VIEW_STORAGE_KEY)
+      : 'grid2';
 
     const els = {
       search: document.getElementById('searchInput'),
@@ -780,6 +1105,7 @@
       grid: document.getElementById('catalogGrid'),
       summary: document.getElementById('resultSummary'),
       resetBtn: document.getElementById('resetBtn'),
+      applyFilterBtn: document.getElementById('applyFilterBtn'),
       stats: document.getElementById('catalogStats'),
       tabAll: document.getElementById('tabAll'),
       tabSaved: document.getElementById('tabSaved'),
@@ -789,6 +1115,14 @@
       pageHeading: document.getElementById('pageHeading'),
       savedCount: document.getElementById('savedCount'),
       toast: document.getElementById('toast'),
+      fabWrap: document.getElementById('fabWrap'),
+      fabFilterBtn: document.getElementById('fabFilterBtn'),
+      fabFilterLabel: document.getElementById('fabFilterLabel'),
+      fabViewBtn: document.getElementById('fabViewBtn'),
+      fabResetBtn: document.getElementById('fabResetBtn'),
+      filterSheetBackdrop: document.getElementById('filterSheetBackdrop'),
+      filterSheetPanel: document.getElementById('filterSheetPanel'),
+      closeFilterSheetBtn: document.getElementById('closeFilterSheetBtn'),
       adminForm: document.getElementById('adminForm'),
       adminList: document.getElementById('adminList'),
       adminTotalCount: document.getElementById('adminTotalCount'),
@@ -805,6 +1139,7 @@
       admPhotoCountWrap: document.getElementById('admPhotoCountWrap'),
       admDate: document.getElementById('admDate'),
       admSeries: document.getElementById('admSeries'),
+      admCover: document.getElementById('admCover'),
       admTags: document.getElementById('admTags'),
       admSummary: document.getElementById('admSummary'),
       admSubmitBtn: document.getElementById('admSubmitBtn'),
@@ -819,6 +1154,13 @@
       if (!ADMIN_API_URL) {
         els.adminSyncNote.textContent = 'URL Cloudflare Worker belum diisi saat ekspor. Isi URL Worker di Ekspor HTML agar perubahan tersimpan otomatis ke GitHub catalog.json.';
       }
+    }
+
+    function safeCoverUrl(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      if (s.startsWith('/') || /^https:\/\//i.test(s)) return s;
+      return '';
     }
 
     function parseDurationSec(str) {
@@ -869,6 +1211,18 @@
       return el;
     }
 
+    function setViewMode(nextMode) {
+      if (!VIEW_MODES.includes(nextMode)) return;
+      viewMode = nextMode;
+      localStorage.setItem(VIEW_STORAGE_KEY, viewMode);
+      els.grid.className = 'catalog-grid mode-' + viewMode;
+      els.fabViewBtn.textContent = VIEW_LABELS[viewMode];
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.view === viewMode));
+      });
+      render();
+    }
+
     function populateFilters() {
       const prevTheme = els.theme.value;
       const prevOutfit = els.outfit.value;
@@ -900,8 +1254,7 @@
       els.stats.textContent = '';
       const addStat = (num, label) => {
         const span = document.createElement('span');
-        const strong = createEl('strong', '', num);
-        span.appendChild(strong);
+        span.appendChild(createEl('strong', '', num));
         span.appendChild(document.createTextNode(' ' + label));
         els.stats.appendChild(span);
       };
@@ -909,7 +1262,7 @@
       els.stats.appendChild(createEl('span', '', '·'));
       addStat(videoCount, 'Video');
       els.stats.appendChild(createEl('span', '', '·'));
-      addStat(photoCount, 'Seri Foto');
+      addStat(photoCount, 'Foto');
     }
 
     async function loadLiveCatalog() {
@@ -940,6 +1293,16 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedIds]));
       els.savedCount.textContent = String(savedIds.size);
       render();
+    }
+
+    function countActiveFilters() {
+      let c = 0;
+      if (els.search.value.trim()) c++;
+      if (els.theme.value !== 'all') c++;
+      if (els.outfit.value !== 'all') c++;
+      if (els.month.value !== 'all') c++;
+      if (activeDuration !== 'all') c++;
+      return c;
     }
 
     function getFilteredItems() {
@@ -977,11 +1340,11 @@
       });
     }
 
-    function createBookmarkIcon(saved) {
+    function createBookmarkIcon(saved, size) {
       const ns = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(ns, 'svg');
-      svg.setAttribute('width', '18');
-      svg.setAttribute('height', '18');
+      svg.setAttribute('width', String(size || 16));
+      svg.setAttribute('height', String(size || 16));
       svg.setAttribute('viewBox', '0 0 24 24');
       svg.setAttribute('fill', saved ? 'currentColor' : 'none');
       svg.setAttribute('stroke', 'currentColor');
@@ -992,19 +1355,55 @@
       return svg;
     }
 
+    function buildSharpCover(item) {
+      const safeTone = VALID_TONES.includes(item.tone) ? item.tone : 'obsidian';
+      const cover = createEl('div', 'cover cover-' + safeTone);
+      const coverSrc = safeCoverUrl(item.coverImage);
+      const shortBadge = item.mediaType === 'video'
+        ? (item.duration || '00:00')
+        : (item.photoCount || 0) + ' Foto';
+
+      const appendFallbackArt = () => {
+        const art = createEl('div', 'cover-art');
+        const top = createEl('div', 'cover-top');
+        top.appendChild(createEl('span', '', item.seriesCode || ('POST-' + item.messageId)));
+        if (viewMode === 'grid1') top.appendChild(createEl('span', '', '#' + item.messageId));
+        art.appendChild(top);
+        art.appendChild(createEl('div', 'cover-theme', item.theme || 'Arsip'));
+        cover.appendChild(art);
+      };
+
+      if (coverSrc) {
+        const img = document.createElement('img');
+        img.className = 'cover-img';
+        img.src = coverSrc;
+        img.alt = item.title;
+        img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', () => {
+          img.remove();
+          appendFallbackArt();
+        });
+        cover.appendChild(img);
+      } else {
+        appendFallbackArt();
+      }
+
+      cover.appendChild(createEl('span', 'cover-badge', shortBadge));
+      cover.addEventListener('click', () => jumpToPost(item));
+      return cover;
+    }
+
     function render() {
       els.savedCount.textContent = String(savedIds.size);
       const items = getFilteredItems();
-      const hasFilters = Boolean(
-        els.search.value.trim() ||
-        els.theme.value !== 'all' ||
-        els.outfit.value !== 'all' ||
-        els.month.value !== 'all' ||
-        activeDuration !== 'all'
-      );
+      const activeCount = countActiveFilters();
 
-      els.summary.textContent = 'Menampilkan ' + items.length + ' dari ' + ARCHIVE_DATA.length + ' unggahan';
-      els.resetBtn.hidden = !hasFilters;
+      els.summary.textContent = items.length + ' / ' + ARCHIVE_DATA.length + ' unggahan';
+      els.fabFilterLabel.textContent = activeCount > 0 ? 'Filter (' + activeCount + ')' : 'Filter';
+      els.fabResetBtn.hidden = activeCount === 0;
+      els.applyFilterBtn.textContent = 'Tampilkan (' + items.length + ' Arsip)';
+      els.grid.className = 'catalog-grid mode-' + viewMode;
       els.grid.textContent = '';
 
       if (items.length === 0) {
@@ -1015,7 +1414,7 @@
           empty.appendChild(createEl('p', '', 'Unggahan baru di channel Telegram akan tampil otomatis di sini setelah Bot Auto-Sync aktif.'));
         } else {
           empty.appendChild(createEl('h2', '', 'Tidak ada arsip yang cocok'));
-          empty.appendChild(createEl('p', '', 'Coba ubah kata kunci pencarian atau reset filter kategori untuk melihat semua seri.'));
+          empty.appendChild(createEl('p', '', 'Coba ubah kata kunci pencarian atau reset filter untuk melihat semua seri.'));
           const btn = createEl('button', 'jump-btn', 'Reset Semua Filter');
           btn.type = 'button';
           btn.style.maxWidth = '200px';
@@ -1028,53 +1427,84 @@
 
       items.forEach(item => {
         const card = createEl('article', 'card');
-        const safeTone = VALID_TONES.includes(item.tone) ? item.tone : 'obsidian';
-        const formatLabel = item.mediaType === 'video'
-          ? 'Video · ' + (item.duration || '00:00')
-          : 'Seri Foto · ' + (item.photoCount || 0) + ' Foto';
+        const cover = buildSharpCover(item);
+        const saved = savedIds.has(item.id);
 
-        const cover = createEl('div', 'cover cover-' + safeTone);
-        const coverTop = createEl('div', 'cover-top');
-        coverTop.appendChild(createEl('span', '', item.seriesCode || ('POST-' + item.messageId)));
-        coverTop.appendChild(createEl('span', '', '#' + item.messageId));
-        const coverBottom = createEl('div', 'cover-bottom');
-        coverBottom.appendChild(createEl('span', '', item.theme || 'Arsip'));
-        coverBottom.appendChild(createEl('span', 'cover-duration', formatLabel));
-        cover.appendChild(coverTop);
-        cover.appendChild(coverBottom);
+        if (viewMode === 'grid3') {
+          const bm = createEl('button', 'grid3-bm');
+          bm.type = 'button';
+          bm.setAttribute('aria-pressed', String(saved));
+          bm.setAttribute('aria-label', 'Simpan ' + item.title);
+          bm.appendChild(createBookmarkIcon(saved, 14));
+          bm.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleBookmark(item.id);
+          });
+          cover.appendChild(bm);
+
+          const body = createEl('div', 'card-body');
+          body.appendChild(createEl('div', 'card-title', item.title));
+          body.appendChild(createEl('div', 'card-sub', '#' + item.messageId + ' · ' + (item.theme || 'Arsip')));
+          body.addEventListener('click', () => jumpToPost(item));
+
+          card.appendChild(cover);
+          card.appendChild(body);
+          els.grid.appendChild(card);
+          return;
+        }
 
         const body = createEl('div', 'card-body');
         const meta = createEl('div', 'meta-line');
-        meta.appendChild(createEl('span', '', item.outfit || 'Umum'));
-        meta.appendChild(createEl('span', '', formatDateId(item.releaseDate)));
+        meta.appendChild(createEl('span', 'meta-truncate', viewMode === 'grid2' ? (item.theme || 'Arsip') : ((item.theme || 'Arsip') + ' · ' + (item.outfit || 'Umum'))));
+        meta.appendChild(createEl('span', 'meta-id', '#' + item.messageId));
+        body.appendChild(meta);
 
         const title = createEl('h2', 'card-title', item.title);
-        const summaryWrap = createEl('div', 'card-summary-wrap');
-        summaryWrap.appendChild(createEl('p', 'card-summary', item.summary || ''));
-        const tags = createEl('div', 'card-tags', (item.tags || []).map(t => '#' + t).join(' · '));
+        title.addEventListener('click', () => jumpToPost(item));
+        body.appendChild(title);
+
+        if (viewMode === 'grid2') {
+          body.appendChild(createEl('div', 'card-sub', (item.outfit || 'Umum') + ' · ' + formatDateId(item.releaseDate)));
+        } else {
+          if (item.summary) body.appendChild(createEl('p', 'card-summary', item.summary));
+          if (viewMode === 'grid1' && item.tags && item.tags.length) {
+            body.appendChild(createEl('div', 'card-tags', item.tags.map(t => '#' + t).join(' · ')));
+          }
+        }
 
         const actions = createEl('div', 'card-actions');
-        const jumpBtn = createEl('button', 'jump-btn', 'Buka di Channel →');
-        jumpBtn.type = 'button';
-        jumpBtn.addEventListener('click', () => jumpToPost(item));
+        if (viewMode === 'list') {
+          actions.appendChild(createEl('span', 'card-sub', formatDateId(item.releaseDate)));
+          const btnGroup = createEl('div', '');
+          btnGroup.style.display = 'flex';
+          btnGroup.style.gap = '6px';
+          const jumpBtn = createEl('button', 'jump-btn', 'Buka →');
+          jumpBtn.type = 'button';
+          jumpBtn.addEventListener('click', () => jumpToPost(item));
+          const bmBtn = createEl('button', 'bookmark-btn');
+          bmBtn.type = 'button';
+          bmBtn.setAttribute('aria-pressed', String(saved));
+          bmBtn.setAttribute('aria-label', 'Simpan ' + item.title);
+          bmBtn.appendChild(createBookmarkIcon(saved, 15));
+          bmBtn.addEventListener('click', () => toggleBookmark(item.id));
+          btnGroup.appendChild(jumpBtn);
+          btnGroup.appendChild(bmBtn);
+          actions.appendChild(btnGroup);
+        } else {
+          const jumpBtn = createEl('button', 'jump-btn', viewMode === 'grid1' ? 'Buka di Channel →' : 'Buka →');
+          jumpBtn.type = 'button';
+          jumpBtn.addEventListener('click', () => jumpToPost(item));
+          const bmBtn = createEl('button', 'bookmark-btn');
+          bmBtn.type = 'button';
+          bmBtn.setAttribute('aria-pressed', String(saved));
+          bmBtn.setAttribute('aria-label', 'Simpan ' + item.title);
+          bmBtn.appendChild(createBookmarkIcon(saved, viewMode === 'grid1' ? 17 : 15));
+          bmBtn.addEventListener('click', () => toggleBookmark(item.id));
+          actions.appendChild(jumpBtn);
+          actions.appendChild(bmBtn);
+        }
 
-        const saved = savedIds.has(item.id);
-        const bmBtn = createEl('button', 'bookmark-btn');
-        bmBtn.type = 'button';
-        bmBtn.setAttribute('aria-pressed', String(saved));
-        bmBtn.setAttribute('aria-label', 'Simpan arsip ' + item.title);
-        bmBtn.appendChild(createBookmarkIcon(saved));
-        bmBtn.addEventListener('click', () => toggleBookmark(item.id));
-
-        actions.appendChild(jumpBtn);
-        actions.appendChild(bmBtn);
-
-        body.appendChild(meta);
-        body.appendChild(title);
-        body.appendChild(summaryWrap);
-        body.appendChild(tags);
         body.appendChild(actions);
-
         card.appendChild(cover);
         card.appendChild(body);
         els.grid.appendChild(card);
@@ -1106,6 +1536,7 @@
       els.admPhotoCountWrap.hidden = item.mediaType !== 'photo';
       els.admDate.value = item.releaseDate || new Date().toISOString().slice(0, 10);
       els.admSeries.value = item.seriesCode || '';
+      els.admCover.value = item.coverImage || '';
       els.admTags.value = (item.tags || []).join(', ');
       els.admSummary.value = item.summary || '';
       els.adminFormHeading.textContent = 'Edit Postingan #' + item.messageId;
@@ -1266,12 +1697,21 @@
           photoCount: mediaType === 'photo' ? Number(els.admPhotoCount.value || 0) : 0,
           releaseDate: els.admDate.value.trim(),
           messageId,
+          coverImage: safeCoverUrl(els.admCover.value),
           tags: els.admTags.value.split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean),
           summary: els.admSummary.value.trim(),
         };
         const ok = await sendAdminMutation({ action: 'upsert', item });
         if (ok) resetAdminForm();
       });
+    }
+
+    function openFilterSheet() {
+      els.filterSheetBackdrop.hidden = false;
+    }
+
+    function closeFilterSheet() {
+      els.filterSheetBackdrop.hidden = true;
     }
 
     function setActiveView(view) {
@@ -1281,6 +1721,8 @@
       els.tabAdmin.setAttribute('aria-pressed', String(view === 'admin'));
       els.catalogView.hidden = view === 'admin';
       els.adminView.hidden = view !== 'admin';
+      els.fabWrap.hidden = view === 'admin';
+      closeFilterSheet();
       if (view === 'admin') {
         els.pageHeading.textContent = 'Kelola Arsip Channel (Admin)';
         renderAdminList();
@@ -1288,7 +1730,7 @@
         els.pageHeading.textContent = 'Koleksi Arsip Tersimpan';
         render();
       } else {
-        els.pageHeading.textContent = 'Katalog & Indeks Arsip Privat';
+        els.pageHeading.textContent = 'Katalog & Indeks Arsip';
         render();
       }
     }
@@ -1311,6 +1753,21 @@
     els.month.addEventListener('change', render);
     els.sort.addEventListener('change', render);
     els.resetBtn.addEventListener('click', resetFilters);
+    els.fabResetBtn.addEventListener('click', resetFilters);
+    els.fabFilterBtn.addEventListener('click', openFilterSheet);
+    els.closeFilterSheetBtn.addEventListener('click', closeFilterSheet);
+    els.applyFilterBtn.addEventListener('click', closeFilterSheet);
+    els.filterSheetBackdrop.addEventListener('click', (e) => {
+      if (e.target === els.filterSheetBackdrop) closeFilterSheet();
+    });
+    els.fabViewBtn.addEventListener('click', () => {
+      const next = VIEW_MODES[(VIEW_MODES.indexOf(viewMode) + 1) % VIEW_MODES.length];
+      setViewMode(next);
+    });
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => setViewMode(btn.dataset.view));
+    });
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1325,7 +1782,7 @@
     els.tabAdmin.addEventListener('click', () => { if (isAdmin) setActiveView('admin'); });
 
     populateFilters();
-    render();
+    setViewMode(viewMode);
     loadLiveCatalog();
   </script>
 </body>
