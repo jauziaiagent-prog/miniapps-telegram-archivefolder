@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Arsip Noir — Smart Archive Index</title>
+  <meta name="description" content="Indeks pustaka resmi untuk channel galeri privat. Cari berdasarkan tema, outfit, durasi video, atau tanggal rilis dan lompat langsung ke postingan aslinya." />
+  <!-- Telegram Mini App Official SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --tg-bg: #111317;
+      --tg-secondary-bg: #181b21;
+      --tg-surface: #1c2028;
+      --tg-surface-hover: #242934;
+      --tg-text: #f3f1ed;
+      --tg-hint: #9a9da6;
+      --tg-accent: #c89b6e;
+      --tg-accent-text: #111317;
+      --tg-border: rgba(255, 255, 255, 0.09);
+      --tg-border-strong: rgba(255, 255, 255, 0.17);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background-color: var(--tg-bg);
+      color: var(--tg-text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: color-mix(in srgb, var(--tg-bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--tg-border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--tg-text);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--tg-hint);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 2px;
+      min-height: 44px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .nav-btn:hover, .nav-btn[aria-pressed="true"] {
+      color: var(--tg-text);
+    }
+
+    .nav-btn[aria-pressed="true"] {
+      border-bottom-color: var(--tg-accent);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .hero {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--tg-border);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .greeting {
+      font-size: 0.8125rem;
+      color: var(--tg-accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.1;
+      text-wrap: balance;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      color: var(--tg-hint);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      max-width: 62ch;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.8125rem;
+      color: var(--tg-hint);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .stats-row strong {
+      color: var(--tg-text);
+      font-weight: 600;
+    }
+
+    .controls-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .controls-bar {
+        grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input, .filter-select {
+      width: 100%;
+      min-height: 44px;
+      background-color: var(--tg-secondary-bg);
+      color: var(--tg-text);
+      border: 1px solid var(--tg-border);
+      border-radius: var(--radius-md);
+      padding: 0 14px;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+
+    .search-input {
+      padding-left: 38px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--tg-hint);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input:focus, .filter-select:focus {
+      border-color: var(--tg-accent);
+    }
+
+    .duration-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--tg-border);
+      background-color: var(--tg-secondary-bg);
+      color: var(--tg-hint);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--tg-text);
+      border-color: var(--tg-border-strong);
+    }
+
+    .tab-btn.active {
+      background-color: var(--tg-accent);
+      color: var(--tg-accent-text);
+      border-color: var(--tg-accent);
+      font-weight: 600;
+    }
+
+    .result-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 0.8125rem;
+      color: var(--tg-hint);
+    }
+
+    .reset-link {
+      background: transparent;
+      border: none;
+      color: var(--tg-accent);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 4px;
+      min-height: 36px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background-color: var(--tg-surface);
+      border: 1px solid var(--tg-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .card:hover {
+      border-color: var(--tg-border-strong);
+      transform: translateY(-2px);
+    }
+
+    .cover {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      border-bottom: 1px solid var(--tg-border);
+    }
+
+    .cover-obsidian { background: radial-gradient(circle at 80% 20%, #2d2620 0%, #14161b 65%); }
+    .cover-amber { background: radial-gradient(circle at 85% 25%, #4b3421 0%, #161416 68%); }
+    .cover-slate { background: radial-gradient(circle at 20% 25%, #233042 0%, #12151c 68%); }
+    .cover-burgundy { background: radial-gradient(circle at 75% 20%, #442029 0%, #151216 68%); }
+    .cover-olive { background: radial-gradient(circle at 80% 25%, #27342b 0%, #131615 68%); }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: rgba(243, 241, 237, 0.78);
+    }
+
+    .cover-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 0.75rem;
+      color: rgba(243, 241, 237, 0.72);
+    }
+
+    .cover-duration {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: #f3f1ed;
+      font-weight: 500;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .meta-line {
+      font-size: 0.78rem;
+      color: var(--tg-hint);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--tg-text);
+    }
+
+    .card-summary {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--tg-hint);
+      flex: 1;
+    }
+
+    .card-tags {
+      font-size: 0.75rem;
+      color: var(--tg-hint);
+      font-family: var(--font-mono);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--tg-border);
+    }
+
+    .jump-btn {
+      flex: 1;
+      min-height: 44px;
+      border: none;
+      border-radius: 10px;
+      background-color: var(--tg-accent);
+      color: var(--tg-accent-text);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 14px;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    .jump-btn:active { transform: scale(0.98); }
+
+    .bookmark-btn {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid var(--tg-border);
+      background-color: var(--tg-secondary-bg);
+      color: var(--tg-hint);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .bookmark-btn[aria-pressed="true"] {
+      color: var(--tg-accent);
+      border-color: var(--tg-accent);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      border: 1px solid var(--tg-border);
+      border-radius: var(--radius-lg);
+      background-color: var(--tg-secondary-bg);
+    }
+
+    .empty-state h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--tg-hint);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(120%);
+      background-color: var(--tg-surface);
+      color: var(--tg-text);
+      border: 1px solid var(--tg-border-strong);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.84rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 60;
+      max-width: min(92vw, 440px);
+      text-align: center;
+    }
+
+    .toast.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer {
+      max-width: 1240px;
+      margin: 24px auto 0;
+      padding: 18px 16px 32px;
+      border-top: 1px solid var(--tg-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--tg-hint);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">Arsip Noir</a>
+      <nav class="topbar-nav" aria-label="Navigasi Arsip">
+        <button type="button" class="nav-btn" id="tabAll" aria-pressed="true">Katalog</button>
+        <button type="button" class="nav-btn" id="tabSaved" aria-pressed="false">Tersimpan (<span id="savedCount">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <p class="greeting" id="userGreeting">Halo, Member</p>
+        <h1>Katalog &amp; Indeks Arsip Privat</h1>
+        <p class="hero-sub">Indeks pustaka resmi untuk channel galeri privat. Cari berdasarkan tema, outfit, durasi video, atau tanggal rilis dan lompat langsung ke postingan aslinya.</p>
+      </div>
+      <div class="stats-row" id="catalogStats"></div>
+    </section>
+
+    <section class="controls-bar" aria-label="Pencarian dan Filter Kategori">
+      <div class="input-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input type="search" id="searchInput" class="search-input" placeholder="Cari judul, tag, seri, atau #ID pesan..." aria-label="Cari arsip" />
+      </div>
+      <select id="themeSelect" class="filter-select" aria-label="Filter Tema">
+        <option value="all">Semua Tema</option>
+      </select>
+      <select id="outfitSelect" class="filter-select" aria-label="Filter Outfit">
+        <option value="all">Semua Outfit</option>
+      </select>
+      <select id="monthSelect" class="filter-select" aria-label="Filter Bulan Rilis">
+        <option value="all">Semua Tanggal</option>
+      </select>
+      <select id="sortSelect" class="filter-select" aria-label="Urutkan Arsip">
+        <option value="newest">Rilis Terbaru</option>
+        <option value="oldest">Rilis Terlama</option>
+        <option value="longest">Durasi Terpanjang</option>
+        <option value="messageDesc">ID Pesan Terbaru</option>
+      </select>
+    </section>
+
+    <div class="duration-tabs" role="group" aria-label="Filter Format dan Durasi Video">
+      <button type="button" class="tab-btn active" data-duration="all">Semua Format</button>
+      <button type="button" class="tab-btn" data-duration="photo">Seri Foto</button>
+      <button type="button" class="tab-btn" data-duration="short">Video &lt; 5 Menit</button>
+      <button type="button" class="tab-btn" data-duration="medium">Video 5–15 Menit</button>
+      <button type="button" class="tab-btn" data-duration="long">Video 15+ Menit</button>
+    </div>
+
+    <div class="result-bar">
+      <span id="resultSummary">Menampilkan arsip</span>
+      <button type="button" id="resetBtn" class="reset-link" hidden>Reset Filter</button>
+    </div>
+
+    <section id="catalogGrid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <span>Arsip Noir · Channel Privat ID 3296744170</span>
+    <span>Klik judul untuk melompat langsung ke postingan di Telegram</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI CHANNEL PRIVAT (Ubah sesuai ID Channel Telegram Anda)
+    // Catatan: Untuk link t.me/c/ID_Channel/ID_Pesan, hilangkan awalan -100
+    // =========================================================================
+    const CHANNEL_ID = "3296744170";
+
+    const ARCHIVE_DATA = [
+  {
+    "id": "arc-01",
+    "seriesCode": "SET-084",
+    "title": "Velvet Shadows: Suite 402",
+    "theme": "Velvet Lounge",
+    "outfit": "Silk Robe",
+    "mediaType": "video",
+    "duration": "18:40",
+    "photoCount": 24,
+    "releaseDate": "2026-12-26",
+    "messageId": 894,
+    "tags": [
+      "velvet",
+      "chiaroscuro",
+      "full-cut",
+      "4k",
+      "suite"
+    ],
+    "summary": "Sesi sinematik penuh di lounge velvet dengan pencahayaan tirai jendela sore dan audio binaural asli.",
+    "tone": "obsidian"
+  },
+  {
+    "id": "arc-02",
+    "seriesCode": "SET-083",
+    "title": "Champagne Silk & Obsidian",
+    "theme": "Editorial Studio",
+    "outfit": "Satin Slip",
+    "mediaType": "photo",
+    "duration": "",
+    "photoCount": 68,
+    "releaseDate": "2026-12-21",
+    "messageId": 879,
+    "tags": [
+      "silk",
+      "high-res",
+      "editorial",
+      "monochrome",
+      "studio"
+    ],
+    "summary": "Seri 68 foto resolusi penuh dengan tekstur sutra champagne di atas latar batu obsidian gelap.",
+    "tone": "amber"
+  },
+  {
+    "id": "arc-03",
+    "seriesCode": "SET-082",
+    "title": "Rain Over Penthouse 19",
+    "theme": "Midnight Cinema",
+    "outfit": "Lace Noir",
+    "mediaType": "video",
+    "duration": "12:15",
+    "photoCount": 16,
+    "releaseDate": "2026-12-14",
+    "messageId": 861,
+    "tags": [
+      "penthouse",
+      "rain",
+      "neon-bokeh",
+      "midnight",
+      "cinema"
+    ],
+    "summary": "Rekaman anamorphic 35mm di tepi jendela penthouse tengah malam dengan suasana hujan dan lampu tungsten.",
+    "tone": "slate"
+  },
+  {
+    "id": "arc-04",
+    "seriesCode": "SET-081",
+    "title": "After Hours Backstage Reel",
+    "theme": "After Hours",
+    "outfit": "Monochrome Suit",
+    "mediaType": "video",
+    "duration": "04:28",
+    "photoCount": 12,
+    "releaseDate": "2026-12-08",
+    "messageId": 842,
+    "tags": [
+      "backstage",
+      "spotlight",
+      "short-clip",
+      "raw",
+      "studio"
+    ],
+    "summary": "Klip eksklusif di balik layar setelah sesi studio utama selesai, direkam tanpa filter dengan lampu sorot antik.",
+    "tone": "burgundy"
+  },
+  {
+    "id": "arc-05",
+    "seriesCode": "SET-080",
+    "title": "Twilight Infinity Terrace",
+    "theme": "Private Villa",
+    "outfit": "Resort Swim",
+    "mediaType": "video",
+    "duration": "22:05",
+    "photoCount": 34,
+    "releaseDate": "2026-11-29",
+    "messageId": 815,
+    "tags": [
+      "villa",
+      "twilight",
+      "poolside",
+      "full-cut",
+      "uncut"
+    ],
+    "summary": "Edisi panjang 22 menit di teras kolam renang privat saat senja dengan seri bonus 34 foto vertikal.",
+    "tone": "olive"
+  },
+  {
+    "id": "arc-06",
+    "seriesCode": "SET-079",
+    "title": "Noir Lace Study No. 09",
+    "theme": "Editorial Studio",
+    "outfit": "Lace Noir",
+    "mediaType": "photo",
+    "duration": "",
+    "photoCount": 54,
+    "releaseDate": "2026-11-20",
+    "messageId": 790,
+    "tags": [
+      "lace",
+      "portrait",
+      "black-and-white",
+      "raw-set"
+    ],
+    "summary": "Studi potret kontras tinggi bernuansa monograf hitam-putih, diarsipkan lengkap tanpa kompresi.",
+    "tone": "obsidian"
+  },
+  {
+    "id": "arc-07",
+    "seriesCode": "SET-078",
+    "title": "Amber Candlelight Session",
+    "theme": "Velvet Lounge",
+    "outfit": "Satin Slip",
+    "mediaType": "video",
+    "duration": "09:50",
+    "photoCount": 20,
+    "releaseDate": "2026-11-11",
+    "messageId": 764,
+    "tags": [
+      "candlelight",
+      "warm",
+      "intimate",
+      "satin"
+    ],
+    "summary": "Rekaman suasana hangat temaram lilin dengan sudut kamera dekat dan transisi lambat 60fps.",
+    "tone": "amber"
+  },
+  {
+    "id": "arc-08",
+    "seriesCode": "SET-077",
+    "title": "Hotel Corridor 02:14 AM",
+    "theme": "After Hours",
+    "outfit": "Silk Robe",
+    "mediaType": "video",
+    "duration": "16:32",
+    "photoCount": 18,
+    "releaseDate": "2026-10-28",
+    "messageId": 721,
+    "tags": [
+      "hotel",
+      "late-night",
+      "pov",
+      "full-cut"
+    ],
+    "summary": "Sesi khusus larut malam bergaya film independen, lengkap dengan bagian penutup di balkon kamar.",
+    "tone": "burgundy"
+  },
+  {
+    "id": "arc-09",
+    "seriesCode": "SET-076",
+    "title": "Monochrome Tailored Archive",
+    "theme": "Editorial Studio",
+    "outfit": "Monochrome Suit",
+    "mediaType": "photo",
+    "duration": "",
+    "photoCount": 45,
+    "releaseDate": "2026-10-16",
+    "messageId": 695,
+    "tags": [
+      "blazer",
+      "minimalist",
+      "editorial",
+      "gallery"
+    ],
+    "summary": "Koleksi 45 bingkai bergaya majalah cetak dengan potongan jas oversized dan pencahayaan keras.",
+    "tone": "slate"
+  },
+  {
+    "id": "arc-10",
+    "seriesCode": "SET-075",
+    "title": "Midnight Mirror Teaser",
+    "theme": "Midnight Cinema",
+    "outfit": "Lace Noir",
+    "mediaType": "video",
+    "duration": "03:12",
+    "photoCount": 10,
+    "releaseDate": "2026-10-05",
+    "messageId": 668,
+    "tags": [
+      "mirror",
+      "teaser",
+      "short-clip",
+      "vertical"
+    ],
+    "summary": "Klip pendek vertikal 4K untuk pratinjau edisi Oktober, langsung terhubung ke unggahan utas utama.",
+    "tone": "obsidian"
+  },
+  {
+    "id": "arc-11",
+    "seriesCode": "SET-074",
+    "title": "Uluwatu Cliffside Dusk",
+    "theme": "Private Villa",
+    "outfit": "Resort Swim",
+    "mediaType": "photo",
+    "duration": "",
+    "photoCount": 72,
+    "releaseDate": "2026-09-22",
+    "messageId": 612,
+    "tags": [
+      "bali",
+      "resort",
+      "sunset",
+      "outdoor",
+      "high-res"
+    ],
+    "summary": "Arsip 72 foto perjalanan privat di vila tebing laut saat matahari terbenam.",
+    "tone": "olive"
+  },
+  {
+    "id": "arc-12",
+    "seriesCode": "SET-073",
+    "title": "Private Screening Director Cut",
+    "theme": "Midnight Cinema",
+    "outfit": "Satin Slip",
+    "mediaType": "video",
+    "duration": "26:18",
+    "photoCount": 28,
+    "releaseDate": "2026-09-09",
+    "messageId": 584,
+    "tags": [
+      "director-cut",
+      "long-form",
+      "cinema",
+      "exclusive"
+    ],
+    "summary": "Versi utuh berdurasi 26 menit dari sesi pemutaran privat, termasuk galeri foto pendamping.",
+    "tone": "amber"
+  }
+];
+
+    // =========================================================================
+    // INISIALISASI TELEGRAM MINI APP (ready, expand, themeParams, first_name)
+    // =========================================================================
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+    function parseHex(hex) {
+      if (!hex || typeof hex !== 'string') return null;
+      const clean = hex.trim().replace('#', '');
+      if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+      return [
+        parseInt(clean.slice(0, 2), 16),
+        parseInt(clean.slice(2, 4), 16),
+        parseInt(clean.slice(4, 6), 16)
+      ];
+    }
+
+    function isDarkColor(hex) {
+      const rgb = parseHex(hex);
+      if (!rgb) return true;
+      const lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+      return lum < 0.5;
+    }
+
+    function applyTelegramTheme() {
+      if (!tg || !tg.themeParams) return;
+      const p = tg.themeParams;
+      const root = document.documentElement;
+      const bg = p.bg_color || '#111317';
+      const dark = isDarkColor(bg);
+
+      if (p.bg_color) root.style.setProperty('--tg-bg', p.bg_color);
+      if (p.secondary_bg_color) root.style.setProperty('--tg-secondary-bg', p.secondary_bg_color);
+      if (p.section_bg_color) root.style.setProperty('--tg-surface', p.section_bg_color);
+      else if (p.secondary_bg_color) root.style.setProperty('--tg-surface', p.secondary_bg_color);
+      if (p.text_color) root.style.setProperty('--tg-text', p.text_color);
+      if (p.hint_color) root.style.setProperty('--tg-hint', p.hint_color);
+      if (p.button_color) root.style.setProperty('--tg-accent', p.button_color);
+      if (p.button_text_color) root.style.setProperty('--tg-accent-text', p.button_text_color);
+
+      root.style.setProperty('--tg-border', dark ? 'rgba(255,255,255,0.09)' : 'rgba(20,23,28,0.10)');
+      root.style.setProperty('--tg-border-strong', dark ? 'rgba(255,255,255,0.18)' : 'rgba(20,23,28,0.20)');
+
+      if (tg.setHeaderColor && p.bg_color) {
+        try { tg.setHeaderColor(p.bg_color); } catch (_) {}
+      }
+    }
+
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      applyTelegramTheme();
+      if (typeof tg.onEvent === 'function') {
+        tg.onEvent('themeChanged', applyTelegramTheme);
+      }
+      const firstName = tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name;
+      if (firstName) {
+        document.getElementById('userGreeting').textContent = 'Halo, ' + firstName;
+      }
+    }
+
+    // =========================================================================
+    // STATE, FILTER, PENCARIAN & DEEP LINK JUMP (t.me/c/ID_Channel/ID_Pesan)
+    // =========================================================================
+    const STORAGE_KEY = 'smart_archive_bookmarks_v1';
+    let savedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let activeTab = 'all';
+    let activeDuration = 'all';
+
+    const els = {
+      search: document.getElementById('searchInput'),
+      theme: document.getElementById('themeSelect'),
+      outfit: document.getElementById('outfitSelect'),
+      month: document.getElementById('monthSelect'),
+      sort: document.getElementById('sortSelect'),
+      grid: document.getElementById('catalogGrid'),
+      summary: document.getElementById('resultSummary'),
+      resetBtn: document.getElementById('resetBtn'),
+      stats: document.getElementById('catalogStats'),
+      tabAll: document.getElementById('tabAll'),
+      tabSaved: document.getElementById('tabSaved'),
+      savedCount: document.getElementById('savedCount'),
+      toast: document.getElementById('toast')
+    };
+
+    function parseDurationSec(str) {
+      if (!str) return 0;
+      const parts = str.split(':').map(Number);
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      return 0;
+    }
+
+    function formatDateId(iso) {
+      const m = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+      const p = iso.split('-').map(Number);
+      return p.length === 3 ? p[2] + ' ' + (m[p[1] - 1] || p[1]) + ' ' + p[0] : iso;
+    }
+
+    function buildTelegramUrl(messageId) {
+      const cleanId = String(CHANNEL_ID).replace(/^-100/, '').replace(/\D/g, '');
+      return 'https://t.me/c/' + cleanId + '/' + messageId;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.remove('visible'), 2800);
+    }
+
+    function jumpToPost(item) {
+      const url = buildTelegramUrl(item.messageId);
+      if (tg && tg.HapticFeedback) {
+        try { tg.HapticFeedback.impactOccurred('light'); } catch (_) {}
+      }
+      if (tg && typeof tg.openTelegramLink === 'function') {
+        tg.openTelegramLink(url);
+      } else {
+        showToast('Membuka postingan #' + item.messageId + ' (' + url + ')');
+        window.location.href = url;
+      }
+    }
+
+    function populateFilters() {
+      const themes = [...new Set(ARCHIVE_DATA.map(i => i.theme))].sort();
+      const outfits = [...new Set(ARCHIVE_DATA.map(i => i.outfit))].sort();
+      const months = [...new Set(ARCHIVE_DATA.map(i => i.releaseDate.slice(0, 7)))].sort().reverse();
+
+      themes.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        els.theme.appendChild(opt);
+      });
+      outfits.forEach(o => {
+        const opt = document.createElement('option');
+        opt.value = o;
+        opt.textContent = o;
+        els.outfit.appendChild(opt);
+      });
+      months.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = m;
+        els.month.appendChild(opt);
+      });
+
+      const videoCount = ARCHIVE_DATA.filter(i => i.mediaType === 'video').length;
+      const photoCount = ARCHIVE_DATA.length - videoCount;
+      els.stats.innerHTML =
+        '<span><strong>' + ARCHIVE_DATA.length + '</strong> Arsip</span>' +
+        '<span>·</span>' +
+        '<span><strong>' + videoCount + '</strong> Video</span>' +
+        '<span>·</span>' +
+        '<span><strong>' + photoCount + '</strong> Seri Foto</span>';
+    }
+
+    function toggleBookmark(id) {
+      if (savedIds.has(id)) savedIds.delete(id);
+      else savedIds.add(id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedIds]));
+      els.savedCount.textContent = String(savedIds.size);
+      render();
+    }
+
+    function getFilteredItems() {
+      const q = els.search.value.trim().toLowerCase();
+      const theme = els.theme.value;
+      const outfit = els.outfit.value;
+      const month = els.month.value;
+      const sort = els.sort.value;
+
+      const list = ARCHIVE_DATA.filter(item => {
+        if (activeTab === 'saved' && !savedIds.has(item.id)) return false;
+        if (theme !== 'all' && item.theme !== theme) return false;
+        if (outfit !== 'all' && item.outfit !== outfit) return false;
+        if (month !== 'all' && item.releaseDate.slice(0, 7) !== month) return false;
+        if (activeDuration === 'photo' && item.mediaType !== 'photo') return false;
+        if (activeDuration !== 'all' && activeDuration !== 'photo') {
+          if (item.mediaType !== 'video') return false;
+          const sec = parseDurationSec(item.duration);
+          if (activeDuration === 'short' && !(sec > 0 && sec < 300)) return false;
+          if (activeDuration === 'medium' && !(sec >= 300 && sec < 900)) return false;
+          if (activeDuration === 'long' && !(sec >= 900)) return false;
+        }
+        if (q) {
+          const hay = [item.title, item.seriesCode, item.theme, item.outfit, item.summary, '#' + item.messageId, ...(item.tags || [])].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      return list.sort((a, b) => {
+        if (sort === 'oldest') return a.releaseDate.localeCompare(b.releaseDate);
+        if (sort === 'longest') return parseDurationSec(b.duration) - parseDurationSec(a.duration);
+        if (sort === 'messageDesc') return b.messageId - a.messageId;
+        return b.releaseDate.localeCompare(a.releaseDate);
+      });
+    }
+
+    function render() {
+      els.savedCount.textContent = String(savedIds.size);
+      const items = getFilteredItems();
+      const hasFilters = Boolean(
+        els.search.value.trim() ||
+        els.theme.value !== 'all' ||
+        els.outfit.value !== 'all' ||
+        els.month.value !== 'all' ||
+        activeDuration !== 'all'
+      );
+
+      els.summary.textContent = 'Menampilkan ' + items.length + ' dari ' + ARCHIVE_DATA.length + ' unggahan';
+      els.resetBtn.hidden = !hasFilters;
+      els.grid.innerHTML = '';
+
+      if (items.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.style.gridColumn = '1 / -1';
+        empty.innerHTML =
+          '<h2>Tidak ada arsip yang cocok</h2>' +
+          '<p>Coba ubah kata kunci pencarian atau reset filter kategori untuk melihat semua seri.</p>';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'jump-btn';
+        btn.style.maxWidth = '200px';
+        btn.textContent = 'Reset Semua Filter';
+        btn.onclick = resetFilters;
+        empty.appendChild(btn);
+        els.grid.appendChild(empty);
+        return;
+      }
+
+      items.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const formatLabel = item.mediaType === 'video'
+          ? 'Video · ' + item.duration
+          : 'Seri Foto · ' + item.photoCount + ' Foto';
+
+        const saved = savedIds.has(item.id);
+        card.innerHTML =
+          '<div class="cover cover-' + (item.tone || 'obsidian') + '">' +
+            '<div class="cover-top">' +
+              '<span>' + item.seriesCode + '</span>' +
+              '<span>#' + item.messageId + '</span>' +
+            '</div>' +
+            '<div class="cover-bottom">' +
+              '<span>' + item.theme + '</span>' +
+              '<span class="cover-duration">' + formatLabel + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="meta-line">' +
+              '<span>' + item.outfit + '</span>' +
+              '<span aria-hidden="true">·</span>' +
+              '<span>' + formatDateId(item.releaseDate) + '</span>' +
+            '</div>' +
+            '<h2 class="card-title"></h2>' +
+            '<p class="card-summary"></p>' +
+            '<div class="card-tags"></div>' +
+            '<div class="card-actions">' +
+              '<button type="button" class="jump-btn">Buka di Channel →</button>' +
+              '<button type="button" class="bookmark-btn" aria-pressed="' + saved + '" aria-label="Simpan arsip">' +
+                '<svg width="18" height="18" viewBox="0 0 24 24" fill="' + (saved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>' +
+              '</button>' +
+            '</div>' +
+          '</div>';
+
+        card.querySelector('.card-title').textContent = item.title;
+        card.querySelector('.card-summary').textContent = item.summary;
+        card.querySelector('.card-tags').textContent = (item.tags || []).map(t => '#' + t).join(' · ');
+        card.querySelector('.jump-btn').addEventListener('click', () => jumpToPost(item));
+        card.querySelector('.bookmark-btn').addEventListener('click', () => toggleBookmark(item.id));
+        els.grid.appendChild(card);
+      });
+    }
+
+    function resetFilters() {
+      els.search.value = '';
+      els.theme.value = 'all';
+      els.outfit.value = 'all';
+      els.month.value = 'all';
+      activeDuration = 'all';
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.duration === 'all');
+      });
+      render();
+    }
+
+    els.search.addEventListener('input', render);
+    els.theme.addEventListener('change', render);
+    els.outfit.addEventListener('change', render);
+    els.month.addEventListener('change', render);
+    els.sort.addEventListener('change', render);
+    els.resetBtn.addEventListener('click', resetFilters);
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDuration = btn.dataset.duration;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    els.tabAll.addEventListener('click', () => {
+      activeTab = 'all';
+      els.tabAll.setAttribute('aria-pressed', 'true');
+      els.tabSaved.setAttribute('aria-pressed', 'false');
+      render();
+    });
+
+    els.tabSaved.addEventListener('click', () => {
+      activeTab = 'saved';
+      els.tabAll.setAttribute('aria-pressed', 'false');
+      els.tabSaved.setAttribute('aria-pressed', 'true');
+      render();
+    });
+
+    populateFilters();
+    render();
+  </script>
+</body>
+</html>
