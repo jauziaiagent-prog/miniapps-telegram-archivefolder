@@ -1,26 +1,5 @@
 [
   {
-    "id": "arc-03",
-    "seriesCode": "SET-082",
-    "title": "Rain Over Penthouse 19",
-    "theme": "Midnight Cinema",
-    "outfit": "Lace Noir",
-    "mediaType": "video",
-    "duration": "12:15",
-    "photoCount": 16,
-    "releaseDate": "2026-12-14",
-    "messageId": 861,
-    "tags": [
-      "penthouse",
-      "rain",
-      "neon-bokeh",
-      "midnight",
-      "cinema"
-    ],
-    "summary": "Rekaman anamorphic 35mm di tepi jendela penthouse tengah malam dengan suasana hujan dan lampu tungsten.",
-    "tone": "slate"
-  },
-  {
     "id": "arc-06",
     "seriesCode": "SET-079",
     "title": "Noir Lace Study No. 09",
