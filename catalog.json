@@ -62,26 +62,6 @@
     "tone": "obsidian"
   },
   {
-    "id": "arc-10",
-    "seriesCode": "SET-075",
-    "title": "Midnight Mirror Teaser",
-    "theme": "Midnight Cinema",
-    "outfit": "Lace Noir",
-    "mediaType": "video",
-    "duration": "03:12",
-    "photoCount": 10,
-    "releaseDate": "2026-10-05",
-    "messageId": 668,
-    "tags": [
-      "mirror",
-      "teaser",
-      "short-clip",
-      "vertical"
-    ],
-    "summary": "Klip pendek vertikal 4K untuk pratinjau edisi Oktober, langsung terhubung ke unggahan utas utama.",
-    "tone": "obsidian"
-  },
-  {
     "id": "arc-11",
     "seriesCode": "SET-074",
     "title": "Uluwatu Cliffside Dusk",
