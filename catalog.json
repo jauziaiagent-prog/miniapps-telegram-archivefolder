@@ -19,25 +19,5 @@
     ],
     "summary": "Arsip 72 foto perjalanan privat di vila tebing laut saat matahari terbenam.",
     "tone": "olive"
-  },
-  {
-    "id": "arc-12",
-    "seriesCode": "SET-073",
-    "title": "Private Screening Director Cut",
-    "theme": "Midnight Cinema",
-    "outfit": "Satin Slip",
-    "mediaType": "video",
-    "duration": "26:18",
-    "photoCount": 28,
-    "releaseDate": "2026-09-09",
-    "messageId": 584,
-    "tags": [
-      "director-cut",
-      "long-form",
-      "cinema",
-      "exclusive"
-    ],
-    "summary": "Versi utuh berdurasi 26 menit dari sesi pemutaran privat, termasuk galeri foto pendamping.",
-    "tone": "amber"
   }
 ]
