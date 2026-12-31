@@ -42,27 +42,6 @@
     "tone": "slate"
   },
   {
-    "id": "arc-04",
-    "seriesCode": "SET-081",
-    "title": "After Hours Backstage Reel",
-    "theme": "After Hours",
-    "outfit": "Monochrome Suit",
-    "mediaType": "video",
-    "duration": "04:28",
-    "photoCount": 12,
-    "releaseDate": "2026-12-08",
-    "messageId": 842,
-    "tags": [
-      "backstage",
-      "spotlight",
-      "short-clip",
-      "raw",
-      "studio"
-    ],
-    "summary": "Klip eksklusif di balik layar setelah sesi studio utama selesai, direkam tanpa filter dengan lampu sorot antik.",
-    "tone": "burgundy"
-  },
-  {
     "id": "arc-05",
     "seriesCode": "SET-080",
     "title": "Twilight Infinity Terrace",
