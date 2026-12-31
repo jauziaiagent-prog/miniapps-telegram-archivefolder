@@ -660,7 +660,9 @@
           <div class="admin-form-actions">
             <button type="submit" class="jump-btn" id="admSubmitBtn" style="flex:0 1 auto; min-width: 190px;">Simpan ke Katalog</button>
             <button type="button" class="secondary-btn" id="admCancelEditBtn" hidden>Batal Edit</button>
+            <button type="button" class="secondary-btn" id="admCheckSyncBtn">Cek Status Auto-Sync</button>
           </div>
+          <p class="admin-note" id="admSyncStatus" style="margin-top: 12px; margin-bottom: 0;" hidden></p>
         </form>
       </div>
 
@@ -672,7 +674,7 @@
   </main>
 
   <footer class="footer">
-    <span>Galeri ibn · Channel Privat ID 1003296744170</span>
+    <span>Galeri ibn · Channel Privat ID 3296744170</span>
     <span>Klik judul untuk melompat langsung ke postingan di Telegram</span>
   </footer>
 
@@ -684,260 +686,14 @@
     // Catatan: Tidak ada token rahasia di file ini. Autentikasi diverifikasi
     // di Cloudflare Worker memakai tanda tangan Telegram WebApp initData.
     // =========================================================================
-    const CHANNEL_ID = "1003296744170";
+    const CHANNEL_ID = "3296744170";
     const CATALOG_FEED_URL = "./catalog.json";
     const ADMIN_USER_IDS = ["7688189958"];
+    const WORKER_BASE_URL = "https://sync-katalog-bot.jauziaiagent.workers.dev";
     const ADMIN_API_URL = "https://sync-katalog-bot.jauziaiagent.workers.dev/api/catalog";
     const VALID_TONES = ['obsidian', 'amber', 'slate', 'burgundy', 'olive'];
 
-    let ARCHIVE_DATA = [
-  {
-    "id": "arc-01",
-    "seriesCode": "SET-084",
-    "title": "Velvet Shadows: Suite 402",
-    "theme": "Velvet Lounge",
-    "outfit": "Silk Robe",
-    "mediaType": "video",
-    "duration": "18:40",
-    "photoCount": 24,
-    "releaseDate": "2026-12-26",
-    "messageId": 894,
-    "tags": [
-      "velvet",
-      "chiaroscuro",
-      "full-cut",
-      "4k",
-      "suite"
-    ],
-    "summary": "Sesi sinematik penuh di lounge velvet dengan pencahayaan tirai jendela sore dan audio binaural asli.",
-    "tone": "obsidian"
-  },
-  {
-    "id": "arc-02",
-    "seriesCode": "SET-083",
-    "title": "Champagne Silk & Obsidian",
-    "theme": "Editorial Studio",
-    "outfit": "Satin Slip",
-    "mediaType": "photo",
-    "duration": "",
-    "photoCount": 68,
-    "releaseDate": "2026-12-21",
-    "messageId": 879,
-    "tags": [
-      "silk",
-      "high-res",
-      "editorial",
-      "monochrome",
-      "studio"
-    ],
-    "summary": "Seri 68 foto resolusi penuh dengan tekstur sutra champagne di atas latar batu obsidian gelap.",
-    "tone": "amber"
-  },
-  {
-    "id": "arc-03",
-    "seriesCode": "SET-082",
-    "title": "Rain Over Penthouse 19",
-    "theme": "Midnight Cinema",
-    "outfit": "Lace Noir",
-    "mediaType": "video",
-    "duration": "12:15",
-    "photoCount": 16,
-    "releaseDate": "2026-12-14",
-    "messageId": 861,
-    "tags": [
-      "penthouse",
-      "rain",
-      "neon-bokeh",
-      "midnight",
-      "cinema"
-    ],
-    "summary": "Rekaman anamorphic 35mm di tepi jendela penthouse tengah malam dengan suasana hujan dan lampu tungsten.",
-    "tone": "slate"
-  },
-  {
-    "id": "arc-04",
-    "seriesCode": "SET-081",
-    "title": "After Hours Backstage Reel",
-    "theme": "After Hours",
-    "outfit": "Monochrome Suit",
-    "mediaType": "video",
-    "duration": "04:28",
-    "photoCount": 12,
-    "releaseDate": "2026-12-08",
-    "messageId": 842,
-    "tags": [
-      "backstage",
-      "spotlight",
-      "short-clip",
-      "raw",
-      "studio"
-    ],
-    "summary": "Klip eksklusif di balik layar setelah sesi studio utama selesai, direkam tanpa filter dengan lampu sorot antik.",
-    "tone": "burgundy"
-  },
-  {
-    "id": "arc-05",
-    "seriesCode": "SET-080",
-    "title": "Twilight Infinity Terrace",
-    "theme": "Private Villa",
-    "outfit": "Resort Swim",
-    "mediaType": "video",
-    "duration": "22:05",
-    "photoCount": 34,
-    "releaseDate": "2026-11-29",
-    "messageId": 815,
-    "tags": [
-      "villa",
-      "twilight",
-      "poolside",
-      "full-cut",
-      "uncut"
-    ],
-    "summary": "Edisi panjang 22 menit di teras kolam renang privat saat senja dengan seri bonus 34 foto vertikal.",
-    "tone": "olive"
-  },
-  {
-    "id": "arc-06",
-    "seriesCode": "SET-079",
-    "title": "Noir Lace Study No. 09",
-    "theme": "Editorial Studio",
-    "outfit": "Lace Noir",
-    "mediaType": "photo",
-    "duration": "",
-    "photoCount": 54,
-    "releaseDate": "2026-11-20",
-    "messageId": 790,
-    "tags": [
-      "lace",
-      "portrait",
-      "black-and-white",
-      "raw-set"
-    ],
-    "summary": "Studi potret kontras tinggi bernuansa monograf hitam-putih, diarsipkan lengkap tanpa kompresi.",
-    "tone": "obsidian"
-  },
-  {
-    "id": "arc-07",
-    "seriesCode": "SET-078",
-    "title": "Amber Candlelight Session",
-    "theme": "Velvet Lounge",
-    "outfit": "Satin Slip",
-    "mediaType": "video",
-    "duration": "09:50",
-    "photoCount": 20,
-    "releaseDate": "2026-11-11",
-    "messageId": 764,
-    "tags": [
-      "candlelight",
-      "warm",
-      "intimate",
-      "satin"
-    ],
-    "summary": "Rekaman suasana hangat temaram lilin dengan sudut kamera dekat dan transisi lambat 60fps.",
-    "tone": "amber"
-  },
-  {
-    "id": "arc-08",
-    "seriesCode": "SET-077",
-    "title": "Hotel Corridor 02:14 AM",
-    "theme": "After Hours",
-    "outfit": "Silk Robe",
-    "mediaType": "video",
-    "duration": "16:32",
-    "photoCount": 18,
-    "releaseDate": "2026-10-28",
-    "messageId": 721,
-    "tags": [
-      "hotel",
-      "late-night",
-      "pov",
-      "full-cut"
-    ],
-    "summary": "Sesi khusus larut malam bergaya film independen, lengkap dengan bagian penutup di balkon kamar.",
-    "tone": "burgundy"
-  },
-  {
-    "id": "arc-09",
-    "seriesCode": "SET-076",
-    "title": "Monochrome Tailored Archive",
-    "theme": "Editorial Studio",
-    "outfit": "Monochrome Suit",
-    "mediaType": "photo",
-    "duration": "",
-    "photoCount": 45,
-    "releaseDate": "2026-10-16",
-    "messageId": 695,
-    "tags": [
-      "blazer",
-      "minimalist",
-      "editorial",
-      "gallery"
-    ],
-    "summary": "Koleksi 45 bingkai bergaya majalah cetak dengan potongan jas oversized dan pencahayaan keras.",
-    "tone": "slate"
-  },
-  {
-    "id": "arc-10",
-    "seriesCode": "SET-075",
-    "title": "Midnight Mirror Teaser",
-    "theme": "Midnight Cinema",
-    "outfit": "Lace Noir",
-    "mediaType": "video",
-    "duration": "03:12",
-    "photoCount": 10,
-    "releaseDate": "2026-10-05",
-    "messageId": 668,
-    "tags": [
-      "mirror",
-      "teaser",
-      "short-clip",
-      "vertical"
-    ],
-    "summary": "Klip pendek vertikal 4K untuk pratinjau edisi Oktober, langsung terhubung ke unggahan utas utama.",
-    "tone": "obsidian"
-  },
-  {
-    "id": "arc-11",
-    "seriesCode": "SET-074",
-    "title": "Uluwatu Cliffside Dusk",
-    "theme": "Private Villa",
-    "outfit": "Resort Swim",
-    "mediaType": "photo",
-    "duration": "",
-    "photoCount": 72,
-    "releaseDate": "2026-09-22",
-    "messageId": 612,
-    "tags": [
-      "bali",
-      "resort",
-      "sunset",
-      "outdoor",
-      "high-res"
-    ],
-    "summary": "Arsip 72 foto perjalanan privat di vila tebing laut saat matahari terbenam.",
-    "tone": "olive"
-  },
-  {
-    "id": "arc-12",
-    "seriesCode": "SET-073",
-    "title": "Private Screening Director Cut",
-    "theme": "Midnight Cinema",
-    "outfit": "Satin Slip",
-    "mediaType": "video",
-    "duration": "26:18",
-    "photoCount": 28,
-    "releaseDate": "2026-09-09",
-    "messageId": 584,
-    "tags": [
-      "director-cut",
-      "long-form",
-      "cinema",
-      "exclusive"
-    ],
-    "summary": "Versi utuh berdurasi 26 menit dari sesi pemutaran privat, termasuk galeri foto pendamping.",
-    "tone": "amber"
-  }
-];
+    let ARCHIVE_DATA = [];
 
     // =========================================================================
     // INISIALISASI TELEGRAM MINI APP (ready, expand, themeParams, first_name)
@@ -1053,6 +809,8 @@
       admSummary: document.getElementById('admSummary'),
       admSubmitBtn: document.getElementById('admSubmitBtn'),
       admCancelEditBtn: document.getElementById('admCancelEditBtn'),
+      admCheckSyncBtn: document.getElementById('admCheckSyncBtn'),
+      admSyncStatus: document.getElementById('admSyncStatus'),
     };
 
     if (isAdmin) {
@@ -1078,7 +836,7 @@
     }
 
     function buildTelegramUrl(messageId) {
-      const cleanId = String(CHANNEL_ID).replace(/^-100/, '').replace(/\D/g, '');
+      const cleanId = String(CHANNEL_ID).replace(/^-/, '').replace(/\D/g, '').replace(/^100(?=\d{9,}$)/, '');
       const cleanMsg = Math.max(1, Math.floor(Number(messageId) || 1));
       return 'https://t.me/c/' + cleanId + '/' + cleanMsg;
     }
@@ -1155,19 +913,25 @@
     }
 
     async function loadLiveCatalog() {
-      if (!CATALOG_FEED_URL) return;
-      try {
-        const sep = CATALOG_FEED_URL.includes('?') ? '&' : '?';
-        const res = await fetch(CATALOG_FEED_URL + sep + 'v=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const remote = await res.json();
-        if (Array.isArray(remote) && remote.length > 0) {
-          ARCHIVE_DATA = remote;
-          populateFilters();
-          render();
-          if (isAdmin) renderAdminList();
-        }
-      } catch (_) {}
+      const sources = [];
+      if (WORKER_BASE_URL) sources.push(WORKER_BASE_URL + '/catalog.json');
+      if (CATALOG_FEED_URL) sources.push(CATALOG_FEED_URL);
+
+      for (const feed of sources) {
+        try {
+          const sep = feed.includes('?') ? '&' : '?';
+          const res = await fetch(feed + sep + 'v=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) continue;
+          const remote = await res.json();
+          if (Array.isArray(remote)) {
+            ARCHIVE_DATA = remote;
+            populateFilters();
+            render();
+            if (isAdmin) renderAdminList();
+            return;
+          }
+        } catch (_) {}
+      }
     }
 
     function toggleBookmark(id) {
@@ -1246,13 +1010,18 @@
       if (items.length === 0) {
         const empty = createEl('div', 'empty-state');
         empty.style.gridColumn = '1 / -1';
-        empty.appendChild(createEl('h2', '', 'Tidak ada arsip yang cocok'));
-        empty.appendChild(createEl('p', '', 'Coba ubah kata kunci pencarian atau reset filter kategori untuk melihat semua seri.'));
-        const btn = createEl('button', 'jump-btn', 'Reset Semua Filter');
-        btn.type = 'button';
-        btn.style.maxWidth = '200px';
-        btn.onclick = resetFilters;
-        empty.appendChild(btn);
+        if (ARCHIVE_DATA.length === 0) {
+          empty.appendChild(createEl('h2', '', 'Katalog arsip masih kosong'));
+          empty.appendChild(createEl('p', '', 'Unggahan baru di channel Telegram akan tampil otomatis di sini setelah Bot Auto-Sync aktif.'));
+        } else {
+          empty.appendChild(createEl('h2', '', 'Tidak ada arsip yang cocok'));
+          empty.appendChild(createEl('p', '', 'Coba ubah kata kunci pencarian atau reset filter kategori untuk melihat semua seri.'));
+          const btn = createEl('button', 'jump-btn', 'Reset Semua Filter');
+          btn.type = 'button';
+          btn.style.maxWidth = '200px';
+          btn.onclick = resetFilters;
+          empty.appendChild(btn);
+        }
         els.grid.appendChild(empty);
         return;
       }
@@ -1390,6 +1159,13 @@
       els.adminTotalCount.textContent = String(ARCHIVE_DATA.length);
       els.adminList.textContent = '';
 
+      if (ARCHIVE_DATA.length === 0) {
+        els.adminList.appendChild(
+          createEl('p', 'admin-note', 'Belum ada data di katalog. Posting media baru di channel Telegram atau tambahkan manual di formulir atas.')
+        );
+        return;
+      }
+
       ARCHIVE_DATA.forEach(item => {
         const row = createEl('div', 'admin-row');
         const info = createEl('div');
@@ -1439,6 +1215,42 @@
         els.admPhotoCountWrap.hidden = !isPhoto;
       });
       els.admCancelEditBtn.addEventListener('click', resetAdminForm);
+      els.admCheckSyncBtn.addEventListener('click', async () => {
+        if (!ADMIN_API_URL) {
+          showToast('URL Worker belum diatur saat ekspor HTML.');
+          return;
+        }
+        const initData = tg && tg.initData ? tg.initData : '';
+        if (!initData) {
+          showToast('Buka Mini App dari Telegram untuk mengecek status Webhook Bot.');
+          return;
+        }
+        els.admCheckSyncBtn.disabled = true;
+        els.admSyncStatus.hidden = false;
+        els.admSyncStatus.textContent = 'Memeriksa status Webhook Telegram...';
+        try {
+          const res = await fetch(ADMIN_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Telegram-Init-Data': initData },
+            body: JSON.stringify({ action: 'sync_status' }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            els.admSyncStatus.textContent = 'Gagal cek status: ' + (data.error || ('HTTP ' + res.status));
+          } else {
+            const lines = [
+              'Chat ID dipantau: ' + (data.allowedChatId || '-'),
+              'Webhook Telegram: ' + (data.webhookUrl || 'BELUM TERDAFTAR (jalankan URL setWebhook dulu)'),
+              data.lastErrorMessage ? ('Error Telegram terakhir: ' + data.lastErrorMessage) : 'Status Telegram: Aktif tanpa error',
+            ];
+            els.admSyncStatus.textContent = lines.join(' · ');
+          }
+        } catch (err) {
+          els.admSyncStatus.textContent = 'Gagal menghubungi Worker: ' + err.message;
+        } finally {
+          els.admCheckSyncBtn.disabled = false;
+        }
+      });
       els.adminForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const mediaType = els.admMediaType.value === 'photo' ? 'photo' : 'video';
