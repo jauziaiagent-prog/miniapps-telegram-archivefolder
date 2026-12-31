@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "id": "tg-128",
+    "seriesCode": "POST-128",
+    "title": "Unggahan Arsip #128",
+    "theme": "Arsip Utama",
+    "outfit": "Umum",
+    "mediaType": "photo",
+    "duration": "",
+    "photoCount": 1,
+    "releaseDate": "2026-12-31",
+    "messageId": 128,
+    "tags": [
+      "arsip-utama"
+    ],
+    "summary": "Postingan arsip Arsip Utama (Umum) #128.",
+    "tone": "burgundy"
+  }
+]
