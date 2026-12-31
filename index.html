@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Arsip Noir — Smart Archive Index</title>
+  <title>Galeri ibn — Smart Archive Index</title>
   <meta name="description" content="Indeks pustaka resmi untuk channel galeri privat. Cari berdasarkan tema, outfit, durasi video, atau tanggal rilis dan lompat langsung ke postingan aslinya." />
   <!-- Telegram Mini App Official SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -480,7 +480,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#top" class="brand">Arsip Noir</a>
+      <a href="#top" class="brand">Galeri ibn</a>
       <nav class="topbar-nav" aria-label="Navigasi Arsip">
         <button type="button" class="nav-btn" id="tabAll" aria-pressed="true">Katalog</button>
         <button type="button" class="nav-btn" id="tabSaved" aria-pressed="false">Tersimpan (<span id="savedCount">0</span>)</button>
@@ -539,7 +539,7 @@
   </main>
 
   <footer class="footer">
-    <span>Arsip Noir · Channel Privat ID 3296744170</span>
+    <span>Galeri ibn · Channel Privat ID 1003296744170</span>
     <span>Klik judul untuk melompat langsung ke postingan di Telegram</span>
   </footer>
 
@@ -547,12 +547,14 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI CHANNEL PRIVAT (Ubah sesuai ID Channel Telegram Anda)
+    // KONFIGURASI CHANNEL PRIVAT & AUTO-SYNC KATALOG
     // Catatan: Untuk link t.me/c/ID_Channel/ID_Pesan, hilangkan awalan -100
     // =========================================================================
-    const CHANNEL_ID = "3296744170";
+    const CHANNEL_ID = "1003296744170";
+    // Sumber data otomatis: './catalog.json' (GitHub Pages) atau URL Web App Google Apps Script
+    const CATALOG_FEED_URL = "./catalog.json";
 
-    const ARCHIVE_DATA = [
+    let ARCHIVE_DATA = [
   {
     "id": "arc-01",
     "seriesCode": "SET-084",
@@ -926,9 +928,17 @@
     }
 
     function populateFilters() {
-      const themes = [...new Set(ARCHIVE_DATA.map(i => i.theme))].sort();
-      const outfits = [...new Set(ARCHIVE_DATA.map(i => i.outfit))].sort();
-      const months = [...new Set(ARCHIVE_DATA.map(i => i.releaseDate.slice(0, 7)))].sort().reverse();
+      const prevTheme = els.theme.value;
+      const prevOutfit = els.outfit.value;
+      const prevMonth = els.month.value;
+
+      els.theme.innerHTML = '<option value="all">Semua Tema</option>';
+      els.outfit.innerHTML = '<option value="all">Semua Outfit</option>';
+      els.month.innerHTML = '<option value="all">Semua Tanggal</option>';
+
+      const themes = [...new Set(ARCHIVE_DATA.map(i => i.theme).filter(Boolean))].sort();
+      const outfits = [...new Set(ARCHIVE_DATA.map(i => i.outfit).filter(Boolean))].sort();
+      const months = [...new Set(ARCHIVE_DATA.map(i => String(i.releaseDate || '').slice(0, 7)).filter(Boolean))].sort().reverse();
 
       themes.forEach(t => {
         const opt = document.createElement('option');
@@ -949,6 +959,10 @@
         els.month.appendChild(opt);
       });
 
+      if (themes.includes(prevTheme)) els.theme.value = prevTheme;
+      if (outfits.includes(prevOutfit)) els.outfit.value = prevOutfit;
+      if (months.includes(prevMonth)) els.month.value = prevMonth;
+
       const videoCount = ARCHIVE_DATA.filter(i => i.mediaType === 'video').length;
       const photoCount = ARCHIVE_DATA.length - videoCount;
       els.stats.innerHTML =
@@ -957,6 +971,23 @@
         '<span><strong>' + videoCount + '</strong> Video</span>' +
         '<span>·</span>' +
         '<span><strong>' + photoCount + '</strong> Seri Foto</span>';
+    }
+
+    async function loadLiveCatalog() {
+      if (!CATALOG_FEED_URL) return;
+      try {
+        const sep = CATALOG_FEED_URL.includes('?') ? '&' : '?';
+        const res = await fetch(CATALOG_FEED_URL + sep + 'v=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (Array.isArray(remote) && remote.length > 0) {
+          ARCHIVE_DATA = remote;
+          populateFilters();
+          render();
+        }
+      } catch (_) {
+        // Tetap gunakan ARCHIVE_DATA bawaan jika feed belum tersedia
+      }
     }
 
     function toggleBookmark(id) {
@@ -1124,6 +1155,7 @@
 
     populateFilters();
     render();
+    loadLiveCatalog();
   </script>
 </body>
 </html>
